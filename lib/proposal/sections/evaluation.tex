@@ -4,11 +4,16 @@
 We evaluate on two tracks:
 \begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
     \item \textbf{Track 1 (Specialized Legal Text):} 100,000 Turkish Supreme Court (\emph{Yarg\i tay}) decisions, with \TrackOneDevQuestions development and \TrackOneHeldoutQuestions held-out query--decision pairs.
-    \item \textbf{Track 2 (Multimodal Conversational Memory):} Mem-Gallery \citep{BWN+26}, 20 multi-session scenarios with 1,490 images. We audit cross-modal drift on MMEB-V3 OmniSET tuples \citep{HLS+26}.
+    \item \textbf{Track 2 (Multimodal Conversational Memory):} Mem-Gallery \citep{BWN+26}, 20 multi-session scenarios with 1,490 images. On MMEB-V3 OmniSET tuples \citep{HLS+26}, we measure text-to-image retrieval before and after each committed update, to detect drift in the modality left untrained.
 \end{enumerate}
 
 \paragraph{Baselines.}
-Five baselines: (1) Out-of-the-box frozen `EmbeddingGemma~2' \citep{Goo26}; (2) Classical lexical BM25 \citep{RZ09} with language-specific pseudo-stemming; (3) Static adaptation pipelines via fixed-schedule GPL \citep{WTRG22} and CREAM \citep{SKK+26} at equal compute; (4) Modality-routed retrieval via V-Mem \citep{KJL+26} on Track~2; and (5) Hybrid BM25 + Dense Reciprocal Rank Fusion.
+We compare against (1) frozen EmbeddingGemma~2, (2) BM25 \citep{RZ09} with language-specific stemming, (3) GPL and CREAM on fixed schedules at equal compute, (4) V-Mem modality routing on Track~2, and (5) reciprocal rank fusion of BM25 and dense ranks.
+
+\paragraph{Metrics.}
+We report Hit@1, Hit@10 and mean reciprocal rank (MRR) on the held-out set of each track.
+For every commit or rollback, we record whether the sign of the validation change of the agent matches the held-out change.
+We plot retrieval gain against cumulative GPU-hours for each agent as a Pareto curve.
 
 \paragraph{Pilot Proof-of-Concept.}
 We ran a Claude Code agent on Track~1 with an early sandbox prototype.
@@ -34,6 +39,3 @@ Agent, free architecture & \textbf{\PilotFreeHitOne} & \textbf{\PilotFreeHitTen}
 \bottomrule
 \end{tabular}
 \end{table}
-
-\paragraph{Metrics.}
-We evaluate retrieval quality using Hit@1, Hit@10, and Mean Reciprocal Rank (MRR) on the held-out test sets. To assess computational efficiency, we report Pareto curves comparing retrieval gains against cumulative compute expenditures across different controller models.
