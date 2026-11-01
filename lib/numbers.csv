@@ -1,0 +1,34 @@
+# lib/numbers.csv
+# One row per number that reaches the paper. Generate the macro file with:
+#     python3 ~/.claude/skills/research/scripts/numbers-to-tex.py lib/numbers.csv > paper/results.tex
+# Never edit paper/results.tex by hand. Edit this file and generate again.
+#
+# macro       CamelCase, the name the prose uses as \Macro. Not an all capital
+#             abbreviation and never a filing code such as AB12.
+# value       The number as it should print. No unit here.
+# unit        The unit as LaTeX, or empty for a bare count or a ratio.
+# provenance  M measured, D derived from measured values, A assumed and stated
+#             as an assumption, V verified against a cited source.
+# record      Where the value came from. A results directory, a report stem
+#             under lib/reports, or a note path with an anchor.
+# job_id      The cluster job id when a single job produced the value. Empty
+#             for a derived, assumed or cited value.
+# claims      The claim ids this number supports, separated by a vertical bar.
+#             A row that names no claim is a number nobody asked for.
+#
+macro,value,unit,provenance,record,job_id,claims
+PilotFrozenHitOne,0.26,,M,lab/results/yargitay-pilot,,pilot-frozen-encoder-trails-bm25
+PilotFrozenHitTen,0.48,,M,lab/results/yargitay-pilot,,pilot-frozen-encoder-trails-bm25
+PilotFrozenMrr,0.33,,M,lab/results/yargitay-pilot,,pilot-frozen-encoder-trails-bm25
+PilotBmHitOne,0.55,,M,lab/results/yargitay-pilot,,pilot-frozen-encoder-trails-bm25|pilot-encoder-updates-reach-bm25|pilot-free-architecture-passes-bm25
+PilotBmHitTen,0.82,,M,lab/results/yargitay-pilot,,pilot-frozen-encoder-trails-bm25|pilot-encoder-updates-reach-bm25|pilot-free-architecture-passes-bm25
+PilotBmMrr,0.64,,M,lab/results/yargitay-pilot,,pilot-frozen-encoder-trails-bm25|pilot-encoder-updates-reach-bm25|pilot-free-architecture-passes-bm25
+PilotEncoderHitOne,0.56,,M,lab/results/yargitay-pilot,,pilot-encoder-updates-reach-bm25
+PilotEncoderHitTen,0.87,,M,lab/results/yargitay-pilot,,pilot-encoder-updates-reach-bm25
+PilotEncoderMrr,0.67,,M,lab/results/yargitay-pilot,,pilot-encoder-updates-reach-bm25
+PilotFreeHitOne,0.77,,M,lab/results/yargitay-pilot,,pilot-free-architecture-passes-bm25
+PilotFreeHitTen,0.94,,M,lab/results/yargitay-pilot,,pilot-free-architecture-passes-bm25
+PilotFreeMrr,0.83,,M,lab/results/yargitay-pilot,,pilot-free-architecture-passes-bm25
+PilotMrrHalfWidth,0.06,,D,lab/results/yargitay-pilot,,pilot-free-architecture-passes-bm25
+TrackOneDevQuestions,196,,M,lab/results/yargitay-pilot,,pilot-frozen-encoder-trails-bm25
+TrackOneHeldoutQuestions,197,,M,lab/results/yargitay-pilot,,pilot-frozen-encoder-trails-bm25

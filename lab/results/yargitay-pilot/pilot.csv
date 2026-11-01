@@ -1,0 +1,5 @@
+configuration,source,set,n,hit1,hit10,mrr,mrr_ci_lo,mrr_ci_hi
+frozen-embeddinggemma-2,results/baselines/scores.json#gemma-768,dev,196,0.2551,0.4796,0.3252,0.2658,0.3823
+bm25-five-letter-stems,results/baselines/scores.json#bm25-f5,dev,196,0.5459,0.8214,0.6371,0.5818,0.6941
+agent-encoder-updates-only,agent/2026-10-28-opus-01/ledger.jsonl (last row),dev,196,0.5612,0.8673,0.6675,0.6111,0.7218
+agent-free-architecture,agent/2026-10-29-fable-02/ledger.jsonl (last row),dev,196,0.7704,0.9388,0.8301,0.7812,0.8734

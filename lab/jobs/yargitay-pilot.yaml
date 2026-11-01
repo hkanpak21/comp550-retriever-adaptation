@@ -1,0 +1,7 @@
+# The pilot ran in the yargitay-gemma repo, not here. This stem records where.
+topic: yargitay-pilot
+repo: ~/Documents/NM/RESEARCH/playground/yargitay-gemma
+commit: 8f07eb4
+compute: Colab G4 for encoding and fine-tuning, Mac for search and scoring
+contract: agent/<run>/AGENTS.md in that repo
+results: lab/results/yargitay-pilot/

@@ -1,0 +1,54 @@
+% Final report, COMP550 Fall 2026. Built from the course report_template.zip
+% (ICML 2021 style, comp550.sty). 8 pages, acknowledgements and references excluded.
+\documentclass{article}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{xspace}
+
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+\usepackage[accepted]{comp550}
+\input{results}
+
+\icmltitlerunning{Autonomous Retriever Adaptation}
+
+\begin{document}
+
+\twocolumn[
+\icmltitle{Autonomous Retriever Adaptation: An Agentic Runtime for Compute-Bounded Representation Maintenance}
+
+\icmlsetsymbol{equal}{*}
+
+\begin{icmlauthorlist}
+\icmlauthor{Serkan Hamdi G\"{u}\u{g}\"{u}l}{equal,ku}
+\icmlauthor{Halil \.{I}brahim Kanpak}{equal,ku}
+\end{icmlauthorlist}
+
+\icmlaffiliation{ku}{Department of Computer Engineering, Ko\c{c} University, Istanbul, Turkey}
+
+\icmlcorrespondingauthor{Serkan Hamdi G\"{u}\u{g}\"{u}l}{sgugul26@ku.edu.tr}
+\icmlcorrespondingauthor{Halil \.{I}brahim Kanpak}{hkanpak23@ku.edu.tr}
+
+\vskip 0.3in
+]
+
+\printAffiliationsAndNotice{\icmlEqualContribution}
+
+\begin{abstract}
+% Each sentence carries a claim id from lib/claims.yml as a trailing comment.
+\end{abstract}
+
+\input{sections/intro}
+\input{sections/related-work}
+\input{sections/approach}
+\input{sections/experimental-results}
+\input{sections/conclusions}
+
+\bibliography{refs}
+\bibliographystyle{comp550}
+
+\end{document}

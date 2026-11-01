@@ -1,0 +1,12 @@
+\section{Methodology \& Design Overview}
+
+We use EmbeddingGemma~2 \citep{Goo26} (740M parameters) as the encoder, which maps text and images into one 768-dimensional space. In a tool sandbox under a compute budget, the agent inspects incoming data and selects among these interventions:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+    \item \textbf{Corpus Profiling:} Inspects document lengths, metadata, and lexical vs.\ dense rank divergence.
+    \item \textbf{Self-Validation Construction:} Builds an internal validation set before training, for blind checkpoint scoring.
+    \item \textbf{Adaptive Pair Synthesis:} Inverse-cloze extraction or query generation by open LLM or VLM sub-agents.
+    \item \textbf{Contrastive Representation Learning:} InfoNCE tuning of EmbeddingGemma~2, full or LoRA \citep{HSW+22}.
+    \item \textbf{Inference \& Index Optimization:} Re-indexing with longer context (up to 4,096 tokens) and int8 quantization.
+    \item \textbf{Hybrid Rank Fusion:} Fuses BM25 with dense ranks, optionally followed by a learned reranker.
+    \item \textbf{Gated Deployment \& Rollback:} Commits validated gains and reverts regressions.
+\end{itemize}

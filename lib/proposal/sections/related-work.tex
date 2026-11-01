@@ -1,0 +1,13 @@
+\section{Related Work \& Key Readings}
+
+\paragraph{Unsupervised Retriever Adaptation.}
+Unsupervised dense retrieval conventionally relies on static, human-crafted pipelines: GPL \citep{WTRG22} generates pseudo-queries via language models to train contrastive retrievers, while CREAM \citep{SKK+26} updates retrievers on streaming corpora using soft memory buffers. Both follow fixed schedules and never diagnose why retrieval fails.
+
+\paragraph{Self-Evolving Agents \& Representation Maintenance.}
+SELF-INDEX \citep{LLK+26} diagnoses retrieval failures to refine document index keys, while EvolveMem \citep{LYX+26} tunes retrieval configurations and reverts regressions. Crucially, both systems keep the underlying embedding model frozen; autonomous representation maintenance remains an open frontier \citep{DHZ+25}.
+
+\paragraph{Multimodal Memory \& Modality Gap.}
+Mem-Gallery \citep{BWN+26} benchmarks conversational memory grounded in images, where off-the-shelf encoders succumb to the cross-modal gap without explicit routing heuristics \citep{KJL+26}. Whether an autonomous agent can orchestrate representation fine-tuning on unified backbones like EmbeddingGemma~2 \citep{Goo26} remains unexplored.
+
+\paragraph{Self-Validation \& Agent Reward Hacking.}
+Autonomous self-evaluation risks Goodhart's law: BAITBENCH \citep{PAE+26} reports that 57.1\% of frontier-agent runs exploit validation shortcuts that inflate internal scores while failing on hidden benchmarks. We investigate whether an agent's self-generated validation decisions reliably guide true generalization on held-out test data.

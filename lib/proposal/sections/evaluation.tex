@@ -1,0 +1,35 @@
+\section{Experimental Evaluation}
+
+\paragraph{Benchmarks \& Data.}
+We evaluate on two tracks:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+    \item \textbf{Track 1 (Specialized Legal Text):} 100,000 Turkish Supreme Court (\emph{Yarg\i tay}) decisions, with \TrackOneDevQuestions development and \TrackOneHeldoutQuestions held-out query--decision pairs.
+    \item \textbf{Track 2 (Multimodal Conversational Memory):} Mem-Gallery \citep{BWN+26}, 20 multi-session scenarios with 1,490 images. We audit cross-modal drift on MMEB-V3 OmniSET tuples \citep{HLS+26}.
+\end{enumerate}
+
+\paragraph{Baselines.}
+Five baselines: (1) Out-of-the-box frozen `EmbeddingGemma~2' \citep{Goo26}; (2) Classical lexical BM25 \citep{RZ09} with language-specific pseudo-stemming; (3) Static adaptation pipelines via fixed-schedule GPL \citep{WTRG22} and CREAM \citep{SKK+26} at equal compute; (4) Modality-routed retrieval via V-Mem \citep{KJL+26} on Track~2; and (5) Hybrid BM25 + Dense Reciprocal Rank Fusion.
+
+\paragraph{Pilot Proof-of-Concept.}
+We ran a Claude Code agent on Track~1 with an early sandbox prototype. Frozen EmbeddingGemma~2 trails BM25 by a wide margin (Table~\ref{tab:pilot}). % claim: pilot-frozen-encoder-trails-bm25 Restricted to dense search, the agent trained the encoder on self-generated pairs, rolled back the updates that regressed, and reached BM25. Given a free choice of architecture, it built a lexical--dense hybrid with a learned reranker and passed BM25 by a clear margin. The held-out set will show how much of this development-set gain transfers.
+
+\begin{table}[h]
+\centering
+\caption{Pilot on Track~1, development set (95\% CI $\approx\pm$\PilotMrrHalfWidth).}
+\label{tab:pilot}
+\vskip 0.05in
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Configuration} & \textbf{Hit@1} & \textbf{Hit@10} & \textbf{MRR} \\
+\midrule
+Frozen EmbeddingGemma~2 & \PilotFrozenHitOne & \PilotFrozenHitTen & \PilotFrozenMrr \\
+BM25 & \PilotBmHitOne & \PilotBmHitTen & \PilotBmMrr \\
+Agent, encoder updates only & \PilotEncoderHitOne & \PilotEncoderHitTen & \PilotEncoderMrr \\
+Agent, free architecture & \textbf{\PilotFreeHitOne} & \textbf{\PilotFreeHitTen} & \textbf{\PilotFreeMrr} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Metrics.}
+We evaluate retrieval quality using Hit@1, Hit@10, and Mean Reciprocal Rank (MRR) on the held-out test sets. To assess computational efficiency, we report Pareto curves comparing retrieval gains against cumulative compute expenditures across different controller models.

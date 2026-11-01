@@ -1,0 +1,18 @@
+topic: yargitay-pilot
+what: Track 1 pilot for the proposal table, dev set only, no held-out score taken.
+source_repo: ~/Documents/NM/RESEARCH/playground/yargitay-gemma
+source_commit: 8f07eb4
+runs:
+  - 2026-10-28-sonnet-01   # dense only, parent of the next
+  - 2026-10-28-opus-01     # dense only, final state is agent-encoder-updates-only
+  - 2026-10-29-fable-01    # dense only, branch not used in the table
+  - 2026-10-29-fable-02    # free architecture, final state is agent-free-architecture
+eval: eval/evaluate.py, Hit@1, Hit@10, MRR over top 100, 95% bootstrap intervals
+dev_questions: 196
+heldout_questions: 197
+corpus_decisions: 100000
+caveats:
+  - Dev and held-out questions were written by an LLM reading the gold decision.
+  - Dev guided every keep-or-revert decision, so dev scores carry selection.
+files:
+  - pilot.csv

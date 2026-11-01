@@ -1,0 +1,54 @@
+\documentclass{article}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{xspace}
+
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+\usepackage[accepted]{comp550}
+\input{results}
+
+\icmltitlerunning{Autonomous Retriever Adaptation: An Agentic Runtime for Representation Maintenance}
+
+\begin{document}
+
+\twocolumn[
+\icmltitle{Autonomous Retriever Adaptation: An Agentic Runtime for Compute-Bounded Representation Maintenance}
+
+\icmlsetsymbol{equal}{*}
+
+\begin{icmlauthorlist}
+\icmlauthor{Serkan Hamdi G\"{u}\u{g}\"{u}l}{equal,ku}
+\icmlauthor{Halil \.{I}brahim Kanpak}{equal,ku}
+\end{icmlauthorlist}
+
+\icmlaffiliation{ku}{Department of Computer Engineering, Ko\c{c} University, Istanbul, Turkey}
+
+\icmlcorrespondingauthor{Serkan Hamdi G\"{u}\u{g}\"{u}l}{sgugul26@ku.edu.tr}
+\icmlcorrespondingauthor{Halil \.{I}brahim Kanpak}{hkanpak23@ku.edu.tr}
+
+\vskip 0.25in
+]
+
+\printAffiliationsAndNotice{\icmlEqualContribution}
+
+\begin{abstract}
+Long-horizon LLM agents rely on external vector stores as their storage layer, yet search them using static, pre-trained embedding models that degrade under domain shift and cross-modal gaps. In this project, we aim to build an \textbf{Autonomous Retriever Adaptation Runtime} and benchmark where an LLM agent actively diagnoses retrieval bottlenecks and maintains its own retrieval encoder under a compute budget. Rather than following a fixed pipeline, the agent decides which intervention to deploy and gates updates via self-generated validation sets.
+\end{abstract}
+
+\input{sections/intro}
+\input{sections/related-work}
+\input{sections/method}
+\input{sections/evaluation}
+\input{sections/work-plan}
+
+\renewcommand{\bibfont}{\footnotesize}
+\setlength{\bibsep}{0pt}
+\bibliography{refs}
+\bibliographystyle{comp550}
+
+\end{document}
