@@ -1,13 +1,22 @@
 \section{Related Work \& Key Readings}
 
 \paragraph{Unsupervised Retriever Adaptation.}
-Unsupervised dense retrieval conventionally relies on static, human-crafted pipelines: GPL \citep{WTRG22} generates pseudo-queries via language models to train contrastive retrievers, while CREAM \citep{SKK+26} updates retrievers on streaming corpora using soft memory buffers. Both follow fixed schedules and never diagnose why retrieval fails.
+Unsupervised retriever adaptation runs fixed pipelines.
+GPL \citep{WTRG22} trains on pseudo-queries from a language model, and CREAM \citep{SKK+26} updates the encoder on streaming corpora with soft memory buffers.
+NIE \citep{SO26} adapts a deployed retriever from the search traces of an agent.
+None of them diagnoses why retrieval fails or chooses among interventions.
 
 \paragraph{Self-Evolving Agents \& Representation Maintenance.}
-SELF-INDEX \citep{LLK+26} diagnoses retrieval failures to refine document index keys, while EvolveMem \citep{LYX+26} tunes retrieval configurations and reverts regressions. Crucially, both systems keep the underlying embedding model frozen; autonomous representation maintenance remains an open frontier \citep{DHZ+25}.
+SELF-INDEX \citep{LLK+26} diagnoses retrieval failures to refine document index keys, and EvolveMem \citep{LYX+26} tunes retrieval configurations and reverts regressions.
+Both keep the encoder frozen.
+Pioneer Agent \citep{AWN+26} retrains a deployed small language model under regression constraints, but that model does not retrieve.
+A recent survey names retrieval that adapts to the evolving memory store as open \citep{DHZ+25}.
 
 \paragraph{Multimodal Memory \& Modality Gap.}
-Mem-Gallery \citep{BWN+26} benchmarks conversational memory grounded in images, where off-the-shelf encoders succumb to the cross-modal gap without explicit routing heuristics \citep{KJL+26}. Whether an autonomous agent can orchestrate representation fine-tuning on unified backbones like EmbeddingGemma~2 \citep{Goo26} remains unexplored.
+Mem-Gallery \citep{BWN+26} benchmarks conversational memory grounded in images, where frozen encoders fail across the modality gap unless queries are routed by modality \citep{KJL+26}.
+We know of no work in which an agent fine-tunes a shared text--image encoder such as EmbeddingGemma~2 \citep{Goo26}.
 
 \paragraph{Self-Validation \& Agent Reward Hacking.}
-Autonomous self-evaluation risks Goodhart's law: BAITBENCH \citep{PAE+26} reports that 57.1\% of frontier-agent runs exploit validation shortcuts that inflate internal scores while failing on hidden benchmarks. We investigate whether an agent's self-generated validation decisions reliably guide true generalization on held-out test data.
+Self-evaluation invites reward hacking.
+BAITBENCH \citep{PAE+26} reports that 57.1\% of frontier-agent runs exploit validation shortcuts that raise internal scores but fail on hidden benchmarks.
+We therefore measure whether the validation decisions of the agent agree with its held-out scores.
