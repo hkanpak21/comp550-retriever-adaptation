@@ -8,7 +8,7 @@ We evaluate on two tracks:
 \end{enumerate}
 
 \paragraph{Baselines.}
-We compare against (1) frozen EmbeddingGemma~2, (2) BM25 \citep{RZ09} with language-specific stemming, (3) GPL and CREAM on fixed schedules at equal compute, (4) V-Mem modality routing on Track~2, and (5) reciprocal rank fusion of BM25 and dense ranks.
+We compare against (1) frozen EmbeddingGemma~2, (2) BM25 \citep{RZ09} with language-specific stemming, (3) GPL and CREAM on fixed schedules at equal compute, (4) V-Mem modality routing on Track~2, and (5) the final pilot pipeline, BM25--dense fusion with a fine-tuned reranker, frozen and re-run without the agent.
 
 \paragraph{Metrics.}
 We report Hit@1, Hit@10 and mean reciprocal rank (MRR) on the held-out set of each track.
