@@ -37,9 +37,9 @@
 \printAffiliationsAndNotice{\icmlEqualContribution}
 
 \begin{abstract}
-Long-horizon LLM agents keep memory in external vector stores but search them with frozen pre-trained encoders, which degrade under domain shift and the modality gap.
+Long-horizon LLM agents keep memory in external vector stores but search them with frozen encoders, which degrade under domain shift and the modality gap.
 We build Pager, an agent that diagnoses retrieval failures and adapts its own encoder under a compute budget, and a benchmark that scores it.
-Pager chooses each intervention and commits an update only when its self-generated validation set improves.
+Pager chooses each intervention and commits an update only when its self-generated validation score improves.
 In a pilot on Turkish court decisions, the agent raised development-set MRR from \PilotFrozenMrr for the frozen encoder to \PilotFreeMrr, against \PilotBmMrr for BM25.
 \end{abstract}
 

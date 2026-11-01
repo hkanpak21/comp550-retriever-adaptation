@@ -1,13 +1,13 @@
 \section{Introduction}
 
 MemGPT \citep{PWL+23} models a long-horizon agent as a computer, with the LLM as processor, the context window as working memory and external vector stores as storage.
-The agent searches this storage through an embedding model (the \emph{encoder}), which agent memory systems keep frozen \citep{PWL+23,XLM+25}.
-On specialized corpora, frozen dense encoders group documents by topic rather than by the facts that decide relevance, and lexical search \citep{RZ09} matches or beats them (Section~\ref{sec:evaluation}).
-In multimodal agent memory, the modality gap places query embeddings closer to stored dialogue text than to the images that answer them \citep{KJL+26,HLS+26}.
+The agent searches this storage through an embedding model (the \emph{encoder}), which existing memory systems keep frozen \citep{PWL+23,XLM+25}.
+On specialized corpora, frozen encoders group documents by topic rather than by the facts that decide relevance, and lexical search \citep{RZ09} matches or outperforms them (Section~\ref{sec:evaluation}).
+In multimodal agent memory, the modality gap leaves query embeddings closer to stored dialogue text than to the images that answer them \citep{KJL+26,HLS+26}.
 
 An agent that updates its own encoder is a small and measurable case of self-modification.
 Each decision to train, commit or roll back can be scored against held-out queries, and a full run fits on one GPU.
-Results on it bear on whether an agent can maintain the components it depends on without human tuning, and on whether its own validation can be trusted to gate such changes \citep{PAE+26}.
+The setting tests whether an agent can maintain the components it depends on without human tuning, and whether its own validation can gate such changes \citep{PAE+26}.
 
 We propose Pager, an agent that adapts and maintains its own encoder.
 Like the pager of virtual memory, it reorganizes storage while the agent computes.

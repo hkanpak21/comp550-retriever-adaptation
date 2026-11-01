@@ -19,3 +19,14 @@ Rejected, with the reason:
 - evaluation:7, abstract:1, related-work:12, related-work:11: awkward or changes the claim.
 - method:11, method:12: nominalisations, worse under rule 4.
 - related-work:10: no gain.
+
+## Second pass, abstract, introduction and related work after the rewrite
+
+Raw table in `proposal-second-pass.md`. Accepted: related-work:10 (split), intro:10, intro:5,
+related-work:11, abstract:3, intro:6, related-work:4/5/6 ("encoder" in the body, the heading keeps
+the field's name "Retriever Adaptation"), abstract:1, intro:4 (as "existing memory systems"),
+related-work:20, and the note on the one-sentence BAITBENCH paragraph (folded into "Agents that
+Train Models"). Rejected: intro:13 (explains the name the author chose), related-work:15 rewrite
+("in both systems" is false; the sentence was reworded instead), abstract:2 and intro:15 (no gain).
+Also fixed by hand: MLE-bench trains image, tabular and audio models too, so "classify or generate
+text" was false. A-MEM checked: its default embedder is an off-the-shelf all-MiniLM-L6-v2.
