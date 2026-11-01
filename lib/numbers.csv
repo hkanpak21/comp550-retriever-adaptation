@@ -32,3 +32,4 @@ PilotFreeMrr,0.83,,M,lab/results/yargitay-pilot,,pilot-free-architecture-passes-
 PilotMrrHalfWidth,0.06,,D,lab/results/yargitay-pilot,,pilot-free-architecture-passes-bm25
 TrackOneDevQuestions,196,,M,lab/results/yargitay-pilot,,pilot-frozen-encoder-trails-bm25
 TrackOneHeldoutQuestions,197,,M,lab/results/yargitay-pilot,,pilot-frozen-encoder-trails-bm25
+PilotHitOneHalfWidth,0.07,,D,lab/results/yargitay-pilot,,pilot-free-architecture-passes-bm25

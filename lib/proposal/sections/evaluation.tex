@@ -18,13 +18,13 @@ We plot retrieval gain against cumulative GPU-hours for each agent as a Pareto c
 \paragraph{Pilot Proof-of-Concept.}
 We ran a Claude Code agent on Track~1 with an early sandbox prototype.
 Frozen EmbeddingGemma~2 trails BM25 by a wide margin (Table~\ref{tab:pilot}). % claim: pilot-frozen-encoder-trails-bm25
-Restricted to dense search, the agent trained the encoder on self-generated pairs, rolled back the updates that regressed, and reached BM25. % claim: pilot-encoder-updates-reach-bm25
-Given a free choice of architecture, it built a lexical--dense hybrid with a learned reranker and passed BM25 by a clear margin. % claim: pilot-free-architecture-passes-bm25
-The held-out set will show how much of this development-set gain transfers.
+Restricted to dense search, the agent kept only the updates that raised development MRR and reached BM25. % claim: pilot-encoder-updates-reach-bm25
+Given a free choice of architecture, it built a lexical--dense hybrid with a learned reranker and passed BM25 by a clear margin, with fusion and the reranker giving most of the gain. % claim: pilot-free-architecture-passes-bm25
+The agent gated its commits on these development questions, so the scores are optimistic, and the main study gates on the validation set of the agent instead.
 
 \begin{table}[h]
 \centering
-\caption{Pilot on Track~1, development set (95\% CI $\approx\pm$\PilotMrrHalfWidth).}
+\caption{Pilot on Track~1, development set. 95\% bootstrap CI: MRR $\pm$\PilotMrrHalfWidth, Hit@1 up to $\pm$\PilotHitOneHalfWidth.}
 \label{tab:pilot}
 \vskip 0.05in
 \small
@@ -34,7 +34,7 @@ The held-out set will show how much of this development-set gain transfers.
 \midrule
 Frozen EmbeddingGemma~2 & \PilotFrozenHitOne & \PilotFrozenHitTen & \PilotFrozenMrr \\
 BM25 & \PilotBmHitOne & \PilotBmHitTen & \PilotBmMrr \\
-Agent, encoder updates only & \PilotEncoderHitOne & \PilotEncoderHitTen & \PilotEncoderMrr \\
+Agent, dense search only & \PilotEncoderHitOne & \PilotEncoderHitTen & \PilotEncoderMrr \\
 Agent, free architecture & \textbf{\PilotFreeHitOne} & \textbf{\PilotFreeHitTen} & \textbf{\PilotFreeMrr} \\
 \bottomrule
 \end{tabular}
