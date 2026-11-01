@@ -1,20 +1,13 @@
 \section{Experimental Evaluation}
 \label{sec:evaluation}
 
-\paragraph{Benchmarks \& Data.}
-We evaluate on two tracks:
-\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
-    \item \textbf{Track 1 (Specialized Legal Text):} 100,000 Turkish Supreme Court (\emph{Yarg\i tay}) decisions, with \TrackOneDevQuestions development and \TrackOneHeldoutQuestions held-out queries.
-    \item \textbf{Track 2 (Multimodal Conversational Memory):} Mem-Gallery \citep{BWN+26}, 20 multi-session scenarios with 1,490 images. On MMEB-V3 OmniSET tuples \citep{HLS+26}, we track text-to-image retrieval across commits to detect drift in the untrained modality.
-\end{enumerate}
+\paragraph{Data.}
+Track~1 holds 100,000 Turkish Supreme Court (\emph{Yarg\i tay}) decisions with \TrackOneDevQuestions development and \TrackOneHeldoutQuestions held-out queries.
+Track~2 is Mem-Gallery \citep{BWN+26}, 20 multi-session conversations with 1,490 images.
 
-\paragraph{Baselines.}
-We compare against (1) frozen EmbeddingGemma~2, (2) BM25 \citep{RZ09}, (3) fixed-schedule GPL and CREAM at equal compute, (4) V-Mem modality routing on Track~2, and (5) the final pilot pipeline re-run without the agent.
-
-\paragraph{Metrics.}
-We report Hit@1, Hit@10 and mean reciprocal rank (MRR) on the held-out set of each track.
-For every commit or rollback, we record whether the sign of the agent's validation change matches the held-out change.
-We plot retrieval gain against GPU-hours as a Pareto curve.
+\paragraph{Baselines \& Metrics.}
+We compare against frozen EmbeddingGemma~2, BM25 \citep{RZ09}, fixed-schedule GPL and CREAM at equal compute, V-Mem on Track~2, and the final pilot pipeline re-run without the agent.
+We report Hit@1, Hit@10 and mean reciprocal rank (MRR) on the held-out sets, the agreement between validation and held-out changes at each commit, retrieval gain per GPU-hour, and drift in the untrained modality on MMEB-V3 OmniSET \citep{HLS+26}.
 
 \paragraph{Pilot.}
 In a pilot on Track~1, a Claude Code agent restricted to dense search raised development-set MRR from \PilotFrozenMrr for the frozen encoder to \PilotEncoderMrr, matching BM25 at \PilotBmMrr. % claim: pilot-encoder-updates-reach-bm25
