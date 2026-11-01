@@ -51,7 +51,7 @@
 
 - id: pilot-encoder-updates-reach-bm25
   kind: result
-  text: In a pilot on Track~1, a Claude Code agent restricted to dense search raised development-set MRR from \PilotFrozenMrr for the frozen encoder to \PilotEncoderMrr, level with BM25 at \PilotBmMrr.
+  text: In a pilot on Track~1, a Claude Code agent restricted to dense search raised development-set MRR from \PilotFrozenMrr for the frozen encoder to \PilotEncoderMrr, matching BM25 at \PilotBmMrr.
   appears: []   # lib/proposal/sections/evaluation.tex, tab:pilot; the checker reads paper/ only
   against: []
   evidence:
@@ -62,7 +62,7 @@
 
 - id: pilot-free-architecture-passes-bm25
   kind: result
-  text: Free to choose the architecture, it built a lexical--dense hybrid with a learned reranker and reached \PilotFreeMrr.
+  text: Without architectural constraints, the agent built a lexical--dense hybrid with a learned reranker and reached \PilotFreeMrr.
   appears: []   # lib/proposal/sections/evaluation.tex, tab:pilot; the checker reads paper/ only
   against: []
   evidence:

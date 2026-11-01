@@ -1,7 +1,7 @@
 \section{Methodology \& Design Overview}
 
 We use EmbeddingGemma~2 \citep{Goo26} as the encoder, which maps text and images into one 768-dimensional space.
-In a tool sandbox, the agent inspects incoming data and selects among these interventions:
+In a sandbox, the agent inspects incoming data and selects among these interventions:
 \begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
     \item \textbf{Corpus Profiling:} Lengths, metadata, and lexical--dense rank disagreement.
     \item \textbf{Self-Validation:} A validation set built from stored items, to score checkpoints without held-out labels.
@@ -11,4 +11,4 @@ In a tool sandbox, the agent inspects incoming data and selects among these inte
     \item \textbf{Hybrid Rank Fusion:} Fuses BM25 with dense ranks, optionally followed by a learned reranker.
     \item \textbf{Gated Commit:} Keeps validated gains and reverts the rest.
 \end{itemize}
-Generation, training and encoding draw from one GPU-hour budget for the agent and the baselines alike, and we report the LLM tokens of the agent apart.
+Generation, training and encoding share one GPU-hour budget across the agent and the baselines, and we report the token counts of the agent separately.

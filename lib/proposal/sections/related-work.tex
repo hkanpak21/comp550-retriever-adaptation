@@ -3,7 +3,7 @@
 \paragraph{Unsupervised Retriever Adaptation.}
 GPL \citep{WTRG22} trains on pseudo-queries from a language model, and CREAM \citep{SKK+26} updates the encoder on streaming corpora with soft memory buffers.
 NIE \citep{SO26} adapts a deployed retriever from the search traces of an agent.
-None of them diagnoses why retrieval fails or chooses among interventions.
+These methods neither diagnose retrieval failures nor select interventions.
 
 \paragraph{Self-Evolving Agents \& Representation Maintenance.}
 SELF-INDEX \citep{LLK+26} diagnoses retrieval failures to refine document index keys, and EvolveMem \citep{LYX+26} tunes retrieval configurations and reverts regressions.
@@ -17,4 +17,4 @@ We know of no work in which an agent fine-tunes a shared text--image encoder suc
 
 \paragraph{Self-Validation \& Agent Reward Hacking.}
 BAITBENCH \citep{PAE+26} reports that 57.1\% of frontier-agent runs exploit validation shortcuts that raise internal scores but fail on hidden benchmarks.
-We therefore measure whether the validation decisions of the agent agree with its held-out scores.
+We therefore measure whether the validation decisions of the agent agree with held-out scores.
