@@ -37,7 +37,10 @@
 \printAffiliationsAndNotice{\icmlEqualContribution}
 
 \begin{abstract}
-Long-horizon LLM agents rely on external vector stores as their storage layer, yet search them using static, pre-trained embedding models that degrade under domain shift and cross-modal gaps. In this project, we aim to build an \textbf{Autonomous Retriever Adaptation Runtime} and benchmark where an LLM agent actively diagnoses retrieval bottlenecks and maintains its own retrieval encoder under a compute budget. Rather than following a fixed pipeline, the agent decides which intervention to deploy and gates updates via self-generated validation sets.
+Long-horizon LLM agents keep memory in external vector stores but search them with frozen pre-trained encoders, which degrade under domain shift and the modality gap.
+We build a runtime and a benchmark in which an LLM agent diagnoses retrieval failures and adapts its own encoder under a compute budget.
+The agent chooses each intervention and commits an update only when its self-generated validation set improves.
+In a pilot on Turkish court decisions, the agent raised development-set MRR from \PilotFrozenMrr for the frozen encoder to \PilotFreeMrr, against \PilotBmMrr for BM25.
 \end{abstract}
 
 \input{sections/intro}
