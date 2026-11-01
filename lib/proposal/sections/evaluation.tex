@@ -11,7 +11,11 @@ We evaluate on two tracks:
 Five baselines: (1) Out-of-the-box frozen `EmbeddingGemma~2' \citep{Goo26}; (2) Classical lexical BM25 \citep{RZ09} with language-specific pseudo-stemming; (3) Static adaptation pipelines via fixed-schedule GPL \citep{WTRG22} and CREAM \citep{SKK+26} at equal compute; (4) Modality-routed retrieval via V-Mem \citep{KJL+26} on Track~2; and (5) Hybrid BM25 + Dense Reciprocal Rank Fusion.
 
 \paragraph{Pilot Proof-of-Concept.}
-We ran a Claude Code agent on Track~1 with an early sandbox prototype. Frozen EmbeddingGemma~2 trails BM25 by a wide margin (Table~\ref{tab:pilot}). % claim: pilot-frozen-encoder-trails-bm25 Restricted to dense search, the agent trained the encoder on self-generated pairs, rolled back the updates that regressed, and reached BM25. Given a free choice of architecture, it built a lexical--dense hybrid with a learned reranker and passed BM25 by a clear margin. The held-out set will show how much of this development-set gain transfers.
+We ran a Claude Code agent on Track~1 with an early sandbox prototype.
+Frozen EmbeddingGemma~2 trails BM25 by a wide margin (Table~\ref{tab:pilot}). % claim: pilot-frozen-encoder-trails-bm25
+Restricted to dense search, the agent trained the encoder on self-generated pairs, rolled back the updates that regressed, and reached BM25. % claim: pilot-encoder-updates-reach-bm25
+Given a free choice of architecture, it built a lexical--dense hybrid with a learned reranker and passed BM25 by a clear margin. % claim: pilot-free-architecture-passes-bm25
+The held-out set will show how much of this development-set gain transfers.
 
 \begin{table}[h]
 \centering
