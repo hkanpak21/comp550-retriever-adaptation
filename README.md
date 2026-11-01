@@ -1,4 +1,4 @@
-# comp550-retriever-adaptation
+# comp550-retriever-adaptation (Pager)
 
 COMP550 (Koç University, Fall 2026) course project: an LLM agent that adapts and maintains its own retrieval encoder under a compute budget.
 

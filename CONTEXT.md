@@ -42,6 +42,7 @@ The page is inconsistent on some dates; confirm with the instructor.
 | Term | Means | Never called |
 | --- | --- | --- |
 | encoder | the embedding model that indexes the store, EmbeddingGemma 2 | retriever model, embedder |
+| Pager | the system: the agent with its sandbox, named after the virtual-memory pager (title since 2026-11-01) | runtime, ARA |
 | agent | the LLM that calls the sandbox tools; in all writing, "Claude Code agent", never a model name | controller model name |
 | sandbox | the tool environment the agent acts through | harness |
 | intervention | one adaptation step the agent can choose | strategy, action |

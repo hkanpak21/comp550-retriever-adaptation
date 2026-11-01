@@ -12,12 +12,12 @@
 \usepackage[accepted]{comp550}
 \input{results}
 
-\icmltitlerunning{Autonomous Retriever Adaptation}
+\icmltitlerunning{Pager: An Agent That Organizes Its Own Memory}
 
 \begin{document}
 
 \twocolumn[
-\icmltitle{Autonomous Retriever Adaptation: An Agentic Runtime for Compute-Bounded Representation Maintenance}
+\icmltitle{Pager: An Agent That Organizes Its Own Memory}
 
 \icmlsetsymbol{equal}{*}
 
@@ -38,8 +38,8 @@
 
 \begin{abstract}
 Long-horizon LLM agents keep memory in external vector stores but search them with frozen pre-trained encoders, which degrade under domain shift and the modality gap.
-We build a runtime and a benchmark in which an agent diagnoses retrieval failures and adapts its own encoder under a compute budget.
-The agent chooses each intervention and commits an update only when its self-generated validation set improves.
+We build Pager, an agent that diagnoses retrieval failures and adapts its own encoder under a compute budget, and a benchmark that scores it.
+Pager chooses each intervention and commits an update only when its self-generated validation set improves.
 In a pilot on Turkish court decisions, the agent raised development-set MRR from \PilotFrozenMrr for the frozen encoder to \PilotFreeMrr, against \PilotBmMrr for BM25.
 \end{abstract}
 

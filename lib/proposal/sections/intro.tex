@@ -9,7 +9,8 @@ An agent that updates its own encoder is a small and measurable case of self-mod
 Each decision to train, commit or roll back can be scored against held-out queries, and a full run fits on one GPU.
 Results on it bear on whether an agent can maintain the components it depends on without human tuning, and on whether its own validation can be trusted to gate such changes \citep{PAE+26}.
 
-We study an agent that adapts and maintains its own encoder.
+We propose Pager, an agent that adapts and maintains its own encoder.
+Like the pager of virtual memory, it reorganizes storage while the agent computes.
 In a sandbox, the agent inspects unlabeled data, selects interventions, scores candidate checkpoints on a self-generated validation set, and commits or rolls back each update within a compute budget.
 We test two hypotheses on specialized text and on multimodal conversational memory.
-At equal compute, the agent outperforms frozen encoders and fixed-schedule adaptation on the held-out set, and its validation decisions match held-out outcomes.
+At equal compute, Pager outperforms frozen encoders and fixed-schedule adaptation on the held-out set, and its validation decisions match held-out outcomes.
