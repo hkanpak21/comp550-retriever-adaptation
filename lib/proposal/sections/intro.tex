@@ -1,6 +1,11 @@
 \section{Introduction}
 
-Following MemGPT \citep{PWL+23} and MemOS \citep{LXL+25}, long-horizon agents can be viewed as computing machines: the foundation model acts as the compute layer, the context window forms working memory, and external vector stores constitute the storage layer. Agents search their storage layer using an embedding model (the encoder). In current paradigms, retrievers are treated as agent-agnostic, frozen tools \citep{DHZ+25}.
-In specialized text corpora, off-the-shelf dense models often cluster documents by broad topical categories rather than discriminating fine-grained factual criteria, allowing classical lexical search \citep{RZ09} to remain competitive or even superior. Similarly, in multimodal agent memory, queries suffer from the modality gap, clustering closer to stored dialogue text than to the ground-truth visual items that answer the query \citep{KJL+26,HLS+26}.
+MemGPT \citep{PWL+23} and MemOS \citep{LXL+25} model a long-horizon agent as a computer, with the LLM as processor, the context window as working memory and external vector stores as storage.
+The agent searches this storage through an embedding model, the \emph{encoder}, which current agents keep frozen and independent of the agent \citep{DHZ+25}.
+On specialized corpora, frozen dense encoders group documents by topic rather than by the facts that decide relevance, so lexical search \citep{RZ09} matches or beats them (Table~\ref{tab:pilot}).
+In multimodal agent memory, the modality gap places query embeddings closer to stored dialogue text than to the images that answer them \citep{KJL+26,HLS+26}.
 
-We argue that an autonomous agent should actively adapt and maintain its own encoder. Operating within a tool-equipped sandbox, the agent inspects incoming unlabeled data, selects appropriate adaptation strategies, evaluates candidate checkpoints against self-generated validation sets, and commits or rolls back updates under strict compute accounting. We propose a runtime and a benchmark that evaluate this capability on specialized text and on multimodal conversational memory.
+We study an agent that adapts and maintains its own encoder.
+In a tool sandbox, the agent inspects unlabeled data, selects interventions, scores candidate checkpoints on a self-generated validation set, and commits or rolls back each update within a compute budget.
+On specialized text and on multimodal conversational memory, we test two hypotheses.
+At equal compute, the agent beats frozen encoders and fixed-schedule adaptation on held-out queries, and its validation decisions agree with the held-out changes they predict.
