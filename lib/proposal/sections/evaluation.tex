@@ -1,4 +1,5 @@
 \section{Experimental Evaluation}
+\label{sec:evaluation}
 
 \paragraph{Benchmarks \& Data.}
 We evaluate on two tracks:
@@ -15,26 +16,7 @@ We report Hit@1, Hit@10 and mean reciprocal rank (MRR) on the held-out set of ea
 For every commit or rollback, we record whether the sign of the validation change of the agent matches the held-out change.
 We plot retrieval gain against GPU-hours as a Pareto curve.
 
-\paragraph{Pilot Proof-of-Concept.}
-We ran a Claude Code agent on Track~1 with an early sandbox prototype.
-Frozen EmbeddingGemma~2 trails BM25 by a wide margin (Table~\ref{tab:pilot}). % claim: pilot-frozen-encoder-trails-bm25
-Restricted to dense search, the agent kept only the updates that raised development MRR and reached BM25. % claim: pilot-encoder-updates-reach-bm25
-Given a free choice of architecture, it built a lexical--dense hybrid with a learned reranker and passed BM25 by a clear margin, with fusion and the reranker giving most of the gain. % claim: pilot-free-architecture-passes-bm25
+\paragraph{Pilot.}
+In a pilot on Track~1, a Claude Code agent restricted to dense search raised development-set MRR from \PilotFrozenMrr for the frozen encoder to \PilotEncoderMrr, level with BM25 at \PilotBmMrr. % claim: pilot-encoder-updates-reach-bm25
+Free to choose the architecture, it built a lexical--dense hybrid with a learned reranker and reached \PilotFreeMrr. % claim: pilot-free-architecture-passes-bm25
 The agent gated its commits on these development questions, so the scores are optimistic.
-
-\begin{table}[h]
-\centering
-\caption{Pilot on Track~1, development set (95\% CI: MRR $\pm$\PilotMrrHalfWidth, Hit@1 $\pm$\PilotHitOneHalfWidth).}
-\label{tab:pilot}
-\small
-\begin{tabular}{@{}lccc@{}}
-\toprule
-\textbf{Configuration} & \textbf{Hit@1} & \textbf{Hit@10} & \textbf{MRR} \\
-\midrule
-Frozen EmbeddingGemma~2 & \PilotFrozenHitOne & \PilotFrozenHitTen & \PilotFrozenMrr \\
-BM25 & \PilotBmHitOne & \PilotBmHitTen & \PilotBmMrr \\
-Agent, dense search only & \PilotEncoderHitOne & \PilotEncoderHitTen & \PilotEncoderMrr \\
-Agent, free architecture & \textbf{\PilotFreeHitOne} & \textbf{\PilotFreeHitTen} & \textbf{\PilotFreeMrr} \\
-\bottomrule
-\end{tabular}
-\end{table}

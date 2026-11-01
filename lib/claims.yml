@@ -47,11 +47,11 @@
     - result: lab/results/yargitay-pilot
     - macro: PilotFrozenMrr
     - macro: PilotBmMrr
-  status: supported
+  status: withdrawn   # 2026-11-01, folded into pilot-encoder-updates-reach-bm25 when the pilot table was cut
 
 - id: pilot-encoder-updates-reach-bm25
   kind: result
-  text: Restricted to dense search, the agent kept only the updates that raised development MRR and reached BM25.
+  text: In a pilot on Track~1, a Claude Code agent restricted to dense search raised development-set MRR from \PilotFrozenMrr for the frozen encoder to \PilotEncoderMrr, level with BM25 at \PilotBmMrr.
   appears: []   # lib/proposal/sections/evaluation.tex, tab:pilot; the checker reads paper/ only
   against: []
   evidence:
@@ -62,7 +62,7 @@
 
 - id: pilot-free-architecture-passes-bm25
   kind: result
-  text: Given a free choice of architecture, it built a lexical--dense hybrid with a learned reranker and passed BM25 by a clear margin, with fusion and the reranker giving most of the gain.
+  text: Free to choose the architecture, it built a lexical--dense hybrid with a learned reranker and reached \PilotFreeMrr.
   appears: []   # lib/proposal/sections/evaluation.tex, tab:pilot; the checker reads paper/ only
   against: []
   evidence:
