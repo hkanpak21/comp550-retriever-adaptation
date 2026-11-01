@@ -1,20 +1,23 @@
 \section{Related Work \& Key Readings}
 
-\paragraph{Unsupervised Retriever Adaptation.}
-GPL \citep{WTRG22} trains on pseudo-queries from a language model, and CREAM \citep{SKK+26} updates the encoder on streaming corpora with soft memory buffers.
-NIE \citep{SO26} adapts a deployed retriever from the search traces of an agent.
-These methods neither diagnose retrieval failures nor select interventions.
+\paragraph{Retriever Adaptation without Labels.}
+GPL \citep{WTRG22} and Promptagator \citep{DZM+23} train a dense retriever on queries that a language model writes for unlabeled documents.
+CREAM \citep{SKK+26} updates a retriever on a streaming corpus with soft memory buffers, and Query Drift Compensation \citep{GWTW25} keeps an updated encoder compatible with vectors indexed earlier, which avoids re-indexing.
+MURR \citep{YTL+25} updates a retriever over a document stream with regularized replay.
+In each of them, a fixed procedure decides when and how the encoder changes.
 
-\paragraph{Self-Evolving Agents \& Representation Maintenance.}
-SELF-INDEX \citep{LLK+26} diagnoses retrieval failures to refine document index keys, and EvolveMem \citep{LYX+26} tunes retrieval configurations and reverts regressions.
-Both keep the encoder frozen.
-Pioneer Agent \citep{AWN+26} retrains a deployed model that does not retrieve.
-A recent survey names retrieval that adapts to the evolving memory store as open \citep{DHZ+25}.
+\paragraph{Agents that Improve their Own Memory.}
+SELF-INDEX \citep{LLK+26} lets an LLM diagnose retrieval failures and revise document index keys under validation, and EvolveMem \citep{LYX+26} tunes the retrieval configuration of an agent memory and reverts changes that regress.
+Both leave the encoder as it was.
+
+\paragraph{Agents that Train Models.}
+MLE-bench \citep{CCJ+25} scores agents that train a model in a single episode, and Pioneer Agent \citep{AWN+26} retrains a deployed small language model under regression constraints.
+The models these agents train classify or generate text, and none of them serves as the retriever of the agent.
 
 \paragraph{Multimodal Memory \& Modality Gap.}
-Mem-Gallery \citep{BWN+26} benchmarks conversational memory grounded in images, where frozen encoders fail across the modality gap unless queries are routed by modality \citep{KJL+26}.
-We know of no work in which an agent fine-tunes a shared text--image encoder such as EmbeddingGemma~2 \citep{Goo26}.
+Mem-Gallery \citep{BWN+26} benchmarks conversational memory grounded in images, where frozen encoders fail across the modality gap.
+V-Mem \citep{KJL+26} routes each query by modality to bypass the gap without training.
+Extending a shared backbone to new modalities can degrade its text retrieval, and Omni-Embed-Mini \citep{KKM+26} freezes its text weights to avoid this.
 
 \paragraph{Self-Validation \& Agent Reward Hacking.}
 BAITBENCH \citep{PAE+26} reports that 57.1\% of frontier-agent runs exploit validation shortcuts that raise internal scores but fail on hidden benchmarks.
-We therefore measure whether the validation decisions of the agent agree with held-out scores.
