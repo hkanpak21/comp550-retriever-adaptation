@@ -6,7 +6,6 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=32G
 #SBATCH --gres=gpu:1
-#SBATCH --exclude=ai[01-14]
 #SBATCH --time=02:00:00
 #SBATCH --output=/home/%u/logs/%x_%j.out
 #SBATCH --error=/home/%u/logs/%x_%j.err
@@ -19,13 +18,14 @@ echo "Assigned GPU: $(nvidia-smi --query-gpu=name,memory.total --format=csv,nohe
 echo "Start time: $(date)"
 
 # 1. Environment Activation
-source /opt/ohpc/pub/compiler/conda3/latest/etc/profile.d/conda.sh
-conda activate trellis
+source /home/${USER}/projects/pager/.venv/bin/activate
+echo "Using Python: $(which python)"
 
 # Enforce offline mode on compute nodes
 export HF_HOME="/scratch/${USER}/.cache/huggingface"
 export TRANSFORMERS_OFFLINE=1
 export HF_HUB_OFFLINE=1
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 
 # 2. NVMe Scratch Staging (+60GB/s)
 SCRATCH_DIR="/scratch/${USER}/${SLURM_JOB_ID}"
@@ -45,7 +45,8 @@ python lab/jobs/memgallery_frozen_eval.py \
     --data_dir "${SCRATCH_DIR}/mem_gallery" \
     --output_dir "${SCRATCH_DIR}/output" \
     --device cuda \
-    --batch_size 64
+    --batch_size 32 \
+    --image_batch_size 8
 
 # 4. Save Artifacts & Purge Scratch
 echo "Persisting evaluation artifacts to persistent home storage..."

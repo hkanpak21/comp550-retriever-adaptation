@@ -133,3 +133,4 @@ To prevent BeeGFS network contention and observe cluster I/O best practices:
 2. **Staging**: Input corpus and images staged to high-speed NVMe scratch `/scratch/$USER/$SLURM_JOB_ID/`.
 3. **Execution**: Vector indexing and scoring execute against NVMe scratch storage (+60 GB/s throughput).
 4. **Persist & Purge**: Resulting JSON metrics and embedding arrays are copied to `~/projects/pager/results/`, followed by complete scratch removal.
+

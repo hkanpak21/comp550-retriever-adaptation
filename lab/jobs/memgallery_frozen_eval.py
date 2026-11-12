@@ -48,6 +48,12 @@ def parse_args():
         help="Batch size for encoding",
     )
     parser.add_argument(
+        "--image_batch_size",
+        type=int,
+        default=8,
+        help="Batch size for image encoding (default: 8 to fit within GPU VRAM)",
+    )
+    parser.add_argument(
         "--device",
         type=str,
         default="cuda",
@@ -86,6 +92,7 @@ class ModelWrapper:
 
         print(f"[INFO] Loading model from {model_name_or_path} onto {self.device}...")
         self.backend = None
+        dtype = torch.bfloat16 if (self.device == "cuda" and torch.cuda.is_bf16_supported()) else (torch.float16 if self.device == "cuda" else torch.float32)
 
         # Try sentence-transformers first
         try:
@@ -93,21 +100,44 @@ class ModelWrapper:
 
             # Omit audio tower to save memory
             config_kwargs = {"audio_config": None}
+            model_kwargs = {"torch_dtype": dtype}
             self.st_model = SentenceTransformer(
                 model_name_or_path,
                 config_kwargs=config_kwargs,
+                model_kwargs=model_kwargs,
                 device=self.device,
                 trust_remote_code=True,
             )
             self.backend = "sentence-transformers"
-            print("[INFO] Successfully loaded model via sentence-transformers.")
+            print(f"[INFO] Successfully loaded model via sentence-transformers (dtype={dtype}).")
         except Exception as e:
             print(f"[WARN] Failed to load via sentence-transformers ({e}). Attempting native AutoModel...")
-            from transformers import AutoModel, AutoProcessor
+            from transformers import AutoModel
 
-            self.processor = AutoProcessor.from_pretrained(
-                model_name_or_path, trust_remote_code=True
-            )
+            try:
+                from transformers import AutoProcessor
+                self.processor = AutoProcessor.from_pretrained(
+                    model_name_or_path, trust_remote_code=True
+                )
+                self.tokenizer = None
+                self.image_processor = None
+            except Exception as proc_e:
+                print(f"[WARN] AutoProcessor failed ({proc_e}). Loading individual tokenizer and image processor...")
+                from transformers import AutoTokenizer, AutoImageProcessor
+                try:
+                    self.tokenizer = AutoTokenizer.from_pretrained(
+                        model_name_or_path, extra_special_tokens={}, trust_remote_code=True
+                    )
+                except Exception:
+                    self.tokenizer = AutoTokenizer.from_pretrained(model_name_or_path, trust_remote_code=True)
+                try:
+                    self.image_processor = AutoImageProcessor.from_pretrained(
+                        model_name_or_path, trust_remote_code=True
+                    )
+                except Exception:
+                    self.image_processor = None
+                self.processor = None
+
             dtype = torch.bfloat16 if (self.device == "cuda" and torch.cuda.is_bf16_supported()) else torch.float32
             self.model = AutoModel.from_pretrained(
                 model_name_or_path,
@@ -139,7 +169,10 @@ class ModelWrapper:
             all_embs = []
             for i in range(0, len(texts), batch_size):
                 batch_texts = texts[i : i + batch_size]
-                inputs = self.processor(text=batch_texts, return_tensors="pt", padding=True, truncation=True)
+                if self.processor is not None:
+                    inputs = self.processor(text=batch_texts, return_tensors="pt", padding=True, truncation=True)
+                else:
+                    inputs = self.tokenizer(batch_texts, return_tensors="pt", padding=True, truncation=True)
                 inputs = {k: v.to(self.device) for k, v in inputs.items()}
                 with torch.no_grad():
                     outputs = self.model(**inputs)
@@ -154,38 +187,41 @@ class ModelWrapper:
                     all_embs.append(batch_emb.cpu().to(torch.float32).numpy())
             return np.concatenate(all_embs, axis=0)
 
-    def encode_images(self, image_paths: List[Path], batch_size: int = 32) -> np.ndarray:
+    def encode_images(self, image_paths: List[Path], batch_size: int = 8) -> np.ndarray:
         if self.mock:
             rng = np.random.default_rng(100)
             return rng.standard_normal((len(image_paths), self.dim), dtype=np.float32)
 
-        images = []
-        for p in image_paths:
-            try:
-                img = Image.open(p).convert("RGB")
-            except Exception as e:
-                print(f"[WARN] Error opening {p}: {e}. Using blank fallback.")
-                img = Image.new("RGB", (224, 224), color=(128, 128, 128))
-            images.append(img)
+        import torch
+        all_embs = []
+        for i in range(0, len(image_paths), batch_size):
+            batch_paths = image_paths[i : i + batch_size]
+            batch_imgs = []
+            for p in batch_paths:
+                try:
+                    img = Image.open(p).convert("RGB")
+                except Exception as e:
+                    print(f"[WARN] Error opening {p}: {e}. Using blank fallback.")
+                    img = Image.new("RGB", (224, 224), color=(128, 128, 128))
+                batch_imgs.append(img)
 
-        if self.backend == "sentence-transformers":
-            # SentenceTransformer accepts list of dicts {"image": img} or PIL images
-            inputs = [{"image": img} for img in images]
-            emb = self.st_model.encode(
-                inputs,
-                batch_size=batch_size,
-                show_progress_bar=True,
-                convert_to_numpy=True,
-                normalize_embeddings=True,
-            )
-            return emb
-        else:
-            import torch
-
-            all_embs = []
-            for i in range(0, len(images), batch_size):
-                batch_imgs = images[i : i + batch_size]
-                inputs = self.processor(images=batch_imgs, return_tensors="pt")
+            if self.backend == "sentence-transformers":
+                inputs = [{"image": img} for img in batch_imgs]
+                batch_emb = self.st_model.encode(
+                    inputs,
+                    batch_size=len(batch_imgs),
+                    show_progress_bar=False,
+                    convert_to_numpy=True,
+                    normalize_embeddings=True,
+                )
+                all_embs.append(batch_emb)
+            else:
+                if self.processor is not None:
+                    inputs = self.processor(images=batch_imgs, return_tensors="pt")
+                elif self.image_processor is not None:
+                    inputs = self.image_processor(images=batch_imgs, return_tensors="pt")
+                else:
+                    raise RuntimeError("No image processor available.")
                 inputs = {k: v.to(self.device) for k, v in inputs.items()}
                 with torch.no_grad():
                     outputs = self.model(**inputs)
@@ -197,7 +233,12 @@ class ModelWrapper:
                         batch_emb = outputs[0].mean(dim=1)
                     batch_emb = torch.nn.functional.normalize(batch_emb, p=2, dim=-1)
                     all_embs.append(batch_emb.cpu().to(torch.float32).numpy())
-            return np.concatenate(all_embs, axis=0)
+
+            del batch_imgs
+            if self.device == "cuda" and (i // batch_size) % 10 == 0:
+                torch.cuda.empty_cache()
+
+        return np.concatenate(all_embs, axis=0) if all_embs else np.empty((0, self.dim), dtype=np.float32)
 
 
 def load_dataset(data_dir: Path, smoke_test: bool = False):
@@ -257,12 +298,24 @@ def main():
         for idx, orig_idx in enumerate(text_corpus_indices):
             corpus_embeddings[orig_idx] = text_embs[idx]
 
+    if args.device == "cuda":
+        import gc
+        import torch
+        gc.collect()
+        torch.cuda.empty_cache()
+
     if img_corpus_indices:
-        print(f"Encoding {len(img_corpus_indices)} image memory units...")
+        print(f"Encoding {len(img_corpus_indices)} image memory units (batch_size={args.image_batch_size})...")
         img_paths = [data_dir / corpus[i]["image_path"] for i in img_corpus_indices]
-        img_embs = model.encode_images(img_paths, batch_size=min(args.batch_size, 32))
+        img_embs = model.encode_images(img_paths, batch_size=args.image_batch_size)
         for idx, orig_idx in enumerate(img_corpus_indices):
             corpus_embeddings[orig_idx] = img_embs[idx]
+
+    if args.device == "cuda":
+        import gc
+        import torch
+        gc.collect()
+        torch.cuda.empty_cache()
 
     t_corpus = time.time() - t0
     print(f"Corpus encoding completed in {t_corpus:.2f}s ({len(corpus)/max(t_corpus, 1e-4):.1f} units/s).")

@@ -1,0 +1,5325 @@
+{
+  "overall": {
+    "count": 579,
+    "mrr": 0.3234,
+    "hit@1": 0.2349,
+    "hit@5": 0.4249,
+    "hit@10": 0.4991,
+    "hit@20": 0.5527
+  },
+  "by_point": {
+    "VS": {
+      "count": 185,
+      "mrr": 0.0155,
+      "hit@1": 0.0,
+      "hit@5": 0.0108,
+      "hit@10": 0.0378,
+      "hit@20": 0.0919
+    },
+    "MR": {
+      "count": 99,
+      "mrr": 0.6718,
+      "hit@1": 0.5354,
+      "hit@5": 0.8384,
+      "hit@10": 0.899,
+      "hit@20": 0.9394
+    },
+    "CD": {
+      "count": 39,
+      "mrr": 0.3923,
+      "hit@1": 0.2821,
+      "hit@5": 0.5385,
+      "hit@10": 0.6154,
+      "hit@20": 0.6667
+    },
+    "KR": {
+      "count": 24,
+      "mrr": 0.3664,
+      "hit@1": 0.1667,
+      "hit@5": 0.625,
+      "hit@10": 0.8333,
+      "hit@20": 0.8333
+    },
+    "TR": {
+      "count": 49,
+      "mrr": 0.4196,
+      "hit@1": 0.3265,
+      "hit@5": 0.5306,
+      "hit@10": 0.5918,
+      "hit@20": 0.6735
+    },
+    "VR": {
+      "count": 47,
+      "mrr": 0.185,
+      "hit@1": 0.1277,
+      "hit@5": 0.234,
+      "hit@10": 0.3404,
+      "hit@20": 0.383
+    },
+    "TTL": {
+      "count": 18,
+      "mrr": 0.0674,
+      "hit@1": 0.0,
+      "hit@5": 0.1111,
+      "hit@10": 0.2222,
+      "hit@20": 0.2222
+    },
+    "FR": {
+      "count": 118,
+      "mrr": 0.5367,
+      "hit@1": 0.3898,
+      "hit@5": 0.7288,
+      "hit@10": 0.8475,
+      "hit@20": 0.9237
+    }
+  },
+  "by_query_modality": {
+    "text_only": {
+      "count": 512,
+      "mrr": 0.3582,
+      "hit@1": 0.2637,
+      "hit@5": 0.4688,
+      "hit@10": 0.543,
+      "hit@20": 0.6016
+    },
+    "multimodal_query": {
+      "count": 67,
+      "mrr": 0.0575,
+      "hit@1": 0.0149,
+      "hit@5": 0.0896,
+      "hit@10": 0.1642,
+      "hit@20": 0.1791
+    }
+  },
+  "by_target_modality": {
+    "text": {
+      "count": 378,
+      "mrr": 0.4862,
+      "hit@1": 0.3598,
+      "hit@5": 0.6455,
+      "hit@10": 0.7407,
+      "hit@20": 0.7937
+    },
+    "image": {
+      "count": 201,
+      "mrr": 0.0172,
+      "hit@1": 0.0,
+      "hit@5": 0.01,
+      "hit@10": 0.0448,
+      "hit@20": 0.0995
+    }
+  },
+  "per_query_results": [
+    {
+      "query_id": "AI_Robotics_Automation_Future_Tech_q_0000",
+      "rank": 169,
+      "mrr": 0.005917159763313609,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "AI_Robotics_Automation_Future_Tech_q_0001",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "AI_Robotics_Automation_Future_Tech_q_0002",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "AI_Robotics_Automation_Future_Tech_q_0004",
+      "rank": 98,
+      "mrr": 0.01020408163265306,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "AI_Robotics_Automation_Future_Tech_q_0009",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "AI_Robotics_Automation_Future_Tech_q_0010",
+      "rank": 31,
+      "mrr": 0.03225806451612903,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "AI_Robotics_Automation_Future_Tech_q_0016",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "AI_Robotics_Automation_Future_Tech_q_0020",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "AI_Robotics_Automation_Future_Tech_q_0021",
+      "rank": 419,
+      "mrr": 0.002386634844868735,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "AI_Robotics_Automation_Future_Tech_q_0024",
+      "rank": 3,
+      "mrr": 0.3333333333333333,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "AI_Robotics_Automation_Future_Tech_q_0027",
+      "rank": 8,
+      "mrr": 0.125,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "AI_Robotics_Automation_Future_Tech_q_0029",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "AI_Robotics_Automation_Future_Tech_q_0032",
+      "rank": 1216,
+      "mrr": 0.0008223684210526315,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "AI_Robotics_Automation_Future_Tech_q_0033",
+      "rank": 178,
+      "mrr": 0.0056179775280898875,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "AI_Robotics_Automation_Future_Tech_q_0034",
+      "rank": 4194,
+      "mrr": 0.0002384358607534573,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "AI_Robotics_Automation_Future_Tech_q_0035",
+      "rank": 4346,
+      "mrr": 0.0002300966405890474,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "AI_Robotics_Automation_Future_Tech_q_0037",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "AI_Robotics_Automation_Future_Tech_q_0039",
+      "rank": 794,
+      "mrr": 0.0012594458438287153,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "AI_Robotics_Automation_Future_Tech_q_0041",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "AI_Robotics_Automation_Future_Tech_q_0043",
+      "rank": 361,
+      "mrr": 0.002770083102493075,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "AI_Robotics_Automation_Future_Tech_q_0045",
+      "rank": 245,
+      "mrr": 0.004081632653061225,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "AI_Robotics_Automation_Future_Tech_q_0046",
+      "rank": 3047,
+      "mrr": 0.0003281916639317361,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "AI_Robotics_Automation_Future_Tech_q_0047",
+      "rank": 2892,
+      "mrr": 0.00034578146611341634,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "AI_Robotics_Automation_Future_Tech_q_0049",
+      "rank": 125,
+      "mrr": 0.008,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "AI_Robotics_Automation_Future_Tech_q_0050",
+      "rank": 3290,
+      "mrr": 0.00030395136778115504,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "AI_Robotics_Automation_Future_Tech_q_0051",
+      "rank": 833,
+      "mrr": 0.0012004801920768306,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "AI_Robotics_Automation_Future_Tech_q_0053",
+      "rank": 1966,
+      "mrr": 0.000508646998982706,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "AI_Robotics_Automation_Future_Tech_q_0055",
+      "rank": 3095,
+      "mrr": 0.00032310177705977385,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Academic_Animal_Pet_Research_Life_q_0000",
+      "rank": 7,
+      "mrr": 0.14285714285714285,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Academic_Animal_Pet_Research_Life_q_0002",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Academic_Animal_Pet_Research_Life_q_0003",
+      "rank": 3,
+      "mrr": 0.3333333333333333,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Academic_Animal_Pet_Research_Life_q_0008",
+      "rank": 6,
+      "mrr": 0.16666666666666666,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Academic_Animal_Pet_Research_Life_q_0009",
+      "rank": 3,
+      "mrr": 0.3333333333333333,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Academic_Animal_Pet_Research_Life_q_0010",
+      "rank": 33,
+      "mrr": 0.030303030303030304,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Academic_Animal_Pet_Research_Life_q_0011",
+      "rank": 40,
+      "mrr": 0.025,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Academic_Animal_Pet_Research_Life_q_0012",
+      "rank": 5,
+      "mrr": 0.2,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Academic_Animal_Pet_Research_Life_q_0013",
+      "rank": 18,
+      "mrr": 0.05555555555555555,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Academic_Animal_Pet_Research_Life_q_0017",
+      "rank": 6,
+      "mrr": 0.16666666666666666,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Academic_Animal_Pet_Research_Life_q_0019",
+      "rank": 997,
+      "mrr": 0.0010030090270812437,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Academic_Animal_Pet_Research_Life_q_0021",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Academic_Animal_Pet_Research_Life_q_0025",
+      "rank": 5,
+      "mrr": 0.2,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Academic_Animal_Pet_Research_Life_q_0029",
+      "rank": 7,
+      "mrr": 0.14285714285714285,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Academic_Animal_Pet_Research_Life_q_0031",
+      "rank": 3,
+      "mrr": 0.3333333333333333,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Academic_Animal_Pet_Research_Life_q_0032",
+      "rank": 8,
+      "mrr": 0.125,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Academic_Animal_Pet_Research_Life_q_0033",
+      "rank": 4,
+      "mrr": 0.25,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Academic_Animal_Pet_Research_Life_q_0034",
+      "rank": 4,
+      "mrr": 0.25,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Academic_Animal_Pet_Research_Life_q_0036",
+      "rank": 87,
+      "mrr": 0.011494252873563218,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Academic_Animal_Pet_Research_Life_q_0039",
+      "rank": 15,
+      "mrr": 0.06666666666666667,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Academic_Animal_Pet_Research_Life_q_0042",
+      "rank": 8,
+      "mrr": 0.125,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Academic_Animal_Pet_Research_Life_q_0043",
+      "rank": 4,
+      "mrr": 0.25,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Academic_Animal_Pet_Research_Life_q_0044",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Academic_Animal_Pet_Research_Life_q_0046",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Academic_Animal_Pet_Research_Life_q_0048",
+      "rank": 181,
+      "mrr": 0.0055248618784530384,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Academic_Animal_Pet_Research_Life_q_0049",
+      "rank": 603,
+      "mrr": 0.001658374792703151,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Academic_Animal_Pet_Research_Life_q_0051",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Academic_Animal_Pet_Research_Life_q_0055",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Academic_Animal_Pet_Research_Life_q_0056",
+      "rank": 12,
+      "mrr": 0.08333333333333333,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Academic_Animal_Pet_Research_Life_q_0071",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Academic_Animal_Pet_Research_Life_q_0075",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Architecture_Art_Culture_Exhibition_Technology_q_0000",
+      "rank": 3359,
+      "mrr": 0.00029770765108663293,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Architecture_Art_Culture_Exhibition_Technology_q_0007",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Architecture_Art_Culture_Exhibition_Technology_q_0009",
+      "rank": 863,
+      "mrr": 0.0011587485515643105,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Architecture_Art_Culture_Exhibition_Technology_q_0010",
+      "rank": 863,
+      "mrr": 0.0011587485515643105,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Architecture_Art_Culture_Exhibition_Technology_q_0013",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Architecture_Art_Culture_Exhibition_Technology_q_0014",
+      "rank": 3765,
+      "mrr": 0.0002656042496679947,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Architecture_Art_Culture_Exhibition_Technology_q_0015",
+      "rank": 850,
+      "mrr": 0.001176470588235294,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Architecture_Art_Culture_Exhibition_Technology_q_0018",
+      "rank": 2239,
+      "mrr": 0.00044662795891022776,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Architecture_Art_Culture_Exhibition_Technology_q_0021",
+      "rank": 6,
+      "mrr": 0.16666666666666666,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Architecture_Art_Culture_Exhibition_Technology_q_0023",
+      "rank": 3,
+      "mrr": 0.3333333333333333,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Architecture_Art_Culture_Exhibition_Technology_q_0028",
+      "rank": 1661,
+      "mrr": 0.0006020469596628537,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Architecture_Art_Culture_Exhibition_Technology_q_0031",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Architecture_Art_Culture_Exhibition_Technology_q_0035",
+      "rank": 973,
+      "mrr": 0.0010277492291880781,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Architecture_Art_Culture_Exhibition_Technology_q_0036",
+      "rank": 117,
+      "mrr": 0.008547008547008548,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Architecture_Art_Culture_Exhibition_Technology_q_0044",
+      "rank": 4,
+      "mrr": 0.25,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Architecture_Art_Culture_Exhibition_Technology_q_0047",
+      "rank": 1715,
+      "mrr": 0.0005830903790087463,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Architecture_Art_Culture_Exhibition_Technology_q_0050",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Architecture_Art_Culture_Exhibition_Technology_q_0051",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Architecture_Art_Culture_Exhibition_Technology_q_0056",
+      "rank": 20,
+      "mrr": 0.05,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Architecture_Art_Culture_Exhibition_Technology_q_0057",
+      "rank": 233,
+      "mrr": 0.004291845493562232,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Architecture_Art_Culture_Exhibition_Technology_q_0060",
+      "rank": 774,
+      "mrr": 0.0012919896640826874,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Architecture_Art_Culture_Exhibition_Technology_q_0062",
+      "rank": 205,
+      "mrr": 0.004878048780487805,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Architecture_Art_Culture_Exhibition_Technology_q_0065",
+      "rank": 5,
+      "mrr": 0.2,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Architecture_Art_Culture_Exhibition_Technology_q_0069",
+      "rank": 3597,
+      "mrr": 0.00027800945232137893,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Architecture_Art_Culture_Exhibition_Technology_q_0072",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Architecture_Art_Culture_Exhibition_Technology_q_0073",
+      "rank": 28,
+      "mrr": 0.03571428571428571,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Astronomy_Physics_Scientific_Experiments_Cosmology_q_0000",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Astronomy_Physics_Scientific_Experiments_Cosmology_q_0004",
+      "rank": 23,
+      "mrr": 0.043478260869565216,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Astronomy_Physics_Scientific_Experiments_Cosmology_q_0006",
+      "rank": 2508,
+      "mrr": 0.00039872408293460925,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Astronomy_Physics_Scientific_Experiments_Cosmology_q_0007",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Astronomy_Physics_Scientific_Experiments_Cosmology_q_0008",
+      "rank": 34,
+      "mrr": 0.029411764705882353,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Astronomy_Physics_Scientific_Experiments_Cosmology_q_0014",
+      "rank": 6,
+      "mrr": 0.16666666666666666,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Astronomy_Physics_Scientific_Experiments_Cosmology_q_0026",
+      "rank": 4,
+      "mrr": 0.25,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Astronomy_Physics_Scientific_Experiments_Cosmology_q_0027",
+      "rank": 10,
+      "mrr": 0.1,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Astronomy_Physics_Scientific_Experiments_Cosmology_q_0029",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Astronomy_Physics_Scientific_Experiments_Cosmology_q_0032",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Astronomy_Physics_Scientific_Experiments_Cosmology_q_0035",
+      "rank": 5,
+      "mrr": 0.2,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Astronomy_Physics_Scientific_Experiments_Cosmology_q_0038",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Astronomy_Physics_Scientific_Experiments_Cosmology_q_0051",
+      "rank": 22,
+      "mrr": 0.045454545454545456,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Astronomy_Physics_Scientific_Experiments_Cosmology_q_0052",
+      "rank": 96,
+      "mrr": 0.010416666666666666,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Astronomy_Physics_Scientific_Experiments_Cosmology_q_0053",
+      "rank": 184,
+      "mrr": 0.005434782608695652,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0002",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0004",
+      "rank": 302,
+      "mrr": 0.0033112582781456954,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0006",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0007",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0008",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0010",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0011",
+      "rank": 4,
+      "mrr": 0.25,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0015",
+      "rank": 4,
+      "mrr": 0.25,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0016",
+      "rank": 11,
+      "mrr": 0.09090909090909091,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0018",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0019",
+      "rank": 354,
+      "mrr": 0.002824858757062147,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0020",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0021",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0023",
+      "rank": 12,
+      "mrr": 0.08333333333333333,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0025",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0026",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0029",
+      "rank": 486,
+      "mrr": 0.00205761316872428,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0030",
+      "rank": 10,
+      "mrr": 0.1,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0034",
+      "rank": 1430,
+      "mrr": 0.0006993006993006993,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0035",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0037",
+      "rank": 67,
+      "mrr": 0.014925373134328358,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0039",
+      "rank": 133,
+      "mrr": 0.007518796992481203,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0041",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0045",
+      "rank": 3,
+      "mrr": 0.3333333333333333,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0046",
+      "rank": 10,
+      "mrr": 0.1,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0047",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0068",
+      "rank": 180,
+      "mrr": 0.005555555555555556,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0069",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0077",
+      "rank": 34,
+      "mrr": 0.029411764705882353,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0078",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0094",
+      "rank": 7,
+      "mrr": 0.14285714285714285,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0096",
+      "rank": 34,
+      "mrr": 0.029411764705882353,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0098",
+      "rank": 5,
+      "mrr": 0.2,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0101",
+      "rank": 255,
+      "mrr": 0.00392156862745098,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0104",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0105",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0106",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0107",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0108",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0109",
+      "rank": 140,
+      "mrr": 0.007142857142857143,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Baking_Dessert_Daily_Life_Skill_q_0110",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Dog_Behavior_Research_Academic_Life_q_0006",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Dog_Behavior_Research_Academic_Life_q_0007",
+      "rank": 11,
+      "mrr": 0.09090909090909091,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Dog_Behavior_Research_Academic_Life_q_0008",
+      "rank": 19,
+      "mrr": 0.05263157894736842,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Dog_Behavior_Research_Academic_Life_q_0009",
+      "rank": 3,
+      "mrr": 0.3333333333333333,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Dog_Behavior_Research_Academic_Life_q_0011",
+      "rank": 7,
+      "mrr": 0.14285714285714285,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Dog_Behavior_Research_Academic_Life_q_0016",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Dog_Behavior_Research_Academic_Life_q_0021",
+      "rank": 3,
+      "mrr": 0.3333333333333333,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Dog_Behavior_Research_Academic_Life_q_0025",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Dog_Behavior_Research_Academic_Life_q_0029",
+      "rank": 3708,
+      "mrr": 0.00026968716289104636,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Dog_Behavior_Research_Academic_Life_q_0030",
+      "rank": 10,
+      "mrr": 0.1,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Dog_Behavior_Research_Academic_Life_q_0031",
+      "rank": 23,
+      "mrr": 0.043478260869565216,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Dog_Behavior_Research_Academic_Life_q_0033",
+      "rank": 3780,
+      "mrr": 0.00026455026455026457,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Dog_Behavior_Research_Academic_Life_q_0034",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Dog_Behavior_Research_Academic_Life_q_0035",
+      "rank": 5,
+      "mrr": 0.2,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Dog_Behavior_Research_Academic_Life_q_0037",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Dog_Behavior_Research_Academic_Life_q_0038",
+      "rank": 358,
+      "mrr": 0.002793296089385475,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Dog_Behavior_Research_Academic_Life_q_0039",
+      "rank": 5,
+      "mrr": 0.2,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Dog_Behavior_Research_Academic_Life_q_0048",
+      "rank": 6,
+      "mrr": 0.16666666666666666,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Dog_Behavior_Research_Academic_Life_q_0049",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Dog_Behavior_Research_Academic_Life_q_0050",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Dog_Behavior_Research_Academic_Life_q_0052",
+      "rank": 8,
+      "mrr": 0.125,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Dog_Behavior_Research_Academic_Life_q_0053",
+      "rank": 6,
+      "mrr": 0.16666666666666666,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Dog_Behavior_Research_Academic_Life_q_0056",
+      "rank": 398,
+      "mrr": 0.002512562814070352,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Education_Career_Research_Lifestyle_q_0000",
+      "rank": 4182,
+      "mrr": 0.00023912003825920613,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Education_Career_Research_Lifestyle_q_0002",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Education_Career_Research_Lifestyle_q_0014",
+      "rank": 37,
+      "mrr": 0.02702702702702703,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Education_Career_Research_Lifestyle_q_0024",
+      "rank": 2150,
+      "mrr": 0.00046511627906976747,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Education_Career_Research_Lifestyle_q_0025",
+      "rank": 15,
+      "mrr": 0.06666666666666667,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Education_Career_Research_Lifestyle_q_0042",
+      "rank": 543,
+      "mrr": 0.001841620626151013,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Education_Career_Research_Lifestyle_q_0043",
+      "rank": 6,
+      "mrr": 0.16666666666666666,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Education_Career_Research_Lifestyle_q_0044",
+      "rank": 1204,
+      "mrr": 0.0008305647840531562,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Education_Career_Research_Lifestyle_q_0048",
+      "rank": 158,
+      "mrr": 0.006329113924050633,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Education_Career_Research_Lifestyle_q_0049",
+      "rank": 1548,
+      "mrr": 0.0006459948320413437,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Education_Career_Research_Lifestyle_q_0050",
+      "rank": 957,
+      "mrr": 0.0010449320794148381,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Education_Career_Research_Lifestyle_q_0052",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Education_Career_Research_Lifestyle_q_0057",
+      "rank": 2672,
+      "mrr": 0.00037425149700598805,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Education_Career_Research_Lifestyle_q_0070",
+      "rank": 6,
+      "mrr": 0.16666666666666666,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Education_Career_Research_Lifestyle_q_0075",
+      "rank": 7,
+      "mrr": 0.14285714285714285,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Education_Career_Research_Lifestyle_q_0078",
+      "rank": 4,
+      "mrr": 0.25,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Education_Career_Research_Lifestyle_q_0080",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Education_Career_Research_Lifestyle_q_0085",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Education_Career_Research_Lifestyle_q_0091",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Education_Career_Research_Lifestyle_q_0092",
+      "rank": 417,
+      "mrr": 0.002398081534772182,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Education_Career_Research_Lifestyle_q_0093",
+      "rank": 29,
+      "mrr": 0.034482758620689655,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Education_Career_Research_Lifestyle_q_0094",
+      "rank": 536,
+      "mrr": 0.0018656716417910447,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Education_Career_Research_Lifestyle_q_0095",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Education_Career_Research_Lifestyle_q_0096",
+      "rank": 1551,
+      "mrr": 0.0006447453255963894,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Education_Career_Research_Lifestyle_q_0097",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Education_Career_Research_Lifestyle_q_0098",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Education_Career_Research_Lifestyle_q_0099",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Education_Career_Research_Lifestyle_q_0100",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Education_Career_Research_Lifestyle_q_0101",
+      "rank": 4,
+      "mrr": 0.25,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Education_Career_Research_Lifestyle_q_0102",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Education_Career_Research_Lifestyle_q_0103",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0000",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0002",
+      "rank": 7,
+      "mrr": 0.14285714285714285,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0004",
+      "rank": 4380,
+      "mrr": 0.00022831050228310502,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0005",
+      "rank": 6,
+      "mrr": 0.16666666666666666,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0006",
+      "rank": 4453,
+      "mrr": 0.00022456770716370987,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0007",
+      "rank": 3,
+      "mrr": 0.3333333333333333,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0012",
+      "rank": 4,
+      "mrr": 0.25,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0013",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0015",
+      "rank": 4,
+      "mrr": 0.25,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0018",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0024",
+      "rank": 773,
+      "mrr": 0.00129366106080207,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0028",
+      "rank": 401,
+      "mrr": 0.0024937655860349127,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0030",
+      "rank": 55,
+      "mrr": 0.01818181818181818,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0031",
+      "rank": 11,
+      "mrr": 0.09090909090909091,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0033",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0034",
+      "rank": 18,
+      "mrr": 0.05555555555555555,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0036",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0037",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0038",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0039",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0040",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0041",
+      "rank": 1145,
+      "mrr": 0.0008733624454148472,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0043",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0044",
+      "rank": 76,
+      "mrr": 0.013157894736842105,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0051",
+      "rank": 36,
+      "mrr": 0.027777777777777776,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0053",
+      "rank": 26,
+      "mrr": 0.038461538461538464,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0060",
+      "rank": 158,
+      "mrr": 0.006329113924050633,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0063",
+      "rank": 14,
+      "mrr": 0.07142857142857142,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0074",
+      "rank": 250,
+      "mrr": 0.004,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0075",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0076",
+      "rank": 27,
+      "mrr": 0.037037037037037035,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0082",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0083",
+      "rank": 3,
+      "mrr": 0.3333333333333333,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0084",
+      "rank": 7,
+      "mrr": 0.14285714285714285,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0085",
+      "rank": 80,
+      "mrr": 0.0125,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Entrepreneurship_Blockchain_Economics_Logistics_Nature_q_0086",
+      "rank": 8,
+      "mrr": 0.125,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Fashion_Personal_Care_Lifestyle_Shopping_q_0001",
+      "rank": 1990,
+      "mrr": 0.0005025125628140704,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Fashion_Personal_Care_Lifestyle_Shopping_q_0005",
+      "rank": 4,
+      "mrr": 0.25,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Fashion_Personal_Care_Lifestyle_Shopping_q_0011",
+      "rank": 127,
+      "mrr": 0.007874015748031496,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Fashion_Personal_Care_Lifestyle_Shopping_q_0013",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Fashion_Personal_Care_Lifestyle_Shopping_q_0018",
+      "rank": 173,
+      "mrr": 0.005780346820809248,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Fashion_Personal_Care_Lifestyle_Shopping_q_0019",
+      "rank": 16,
+      "mrr": 0.0625,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Fashion_Personal_Care_Lifestyle_Shopping_q_0023",
+      "rank": 63,
+      "mrr": 0.015873015873015872,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Fashion_Personal_Care_Lifestyle_Shopping_q_0025",
+      "rank": 209,
+      "mrr": 0.004784688995215311,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Fashion_Personal_Care_Lifestyle_Shopping_q_0026",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Fashion_Personal_Care_Lifestyle_Shopping_q_0027",
+      "rank": 431,
+      "mrr": 0.002320185614849188,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Fashion_Personal_Care_Lifestyle_Shopping_q_0029",
+      "rank": 3,
+      "mrr": 0.3333333333333333,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Fashion_Personal_Care_Lifestyle_Shopping_q_0030",
+      "rank": 19,
+      "mrr": 0.05263157894736842,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Fashion_Personal_Care_Lifestyle_Shopping_q_0033",
+      "rank": 3,
+      "mrr": 0.3333333333333333,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Fashion_Personal_Care_Lifestyle_Shopping_q_0038",
+      "rank": 1149,
+      "mrr": 0.0008703220191470844,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Fashion_Personal_Care_Lifestyle_Shopping_q_0040",
+      "rank": 2891,
+      "mrr": 0.0003459010722933241,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Fashion_Personal_Care_Lifestyle_Shopping_q_0041",
+      "rank": 7,
+      "mrr": 0.14285714285714285,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Fashion_Personal_Care_Lifestyle_Shopping_q_0043",
+      "rank": 20,
+      "mrr": 0.05,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Fashion_Personal_Care_Lifestyle_Shopping_q_0059",
+      "rank": 3111,
+      "mrr": 0.0003214400514304082,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0001",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0009",
+      "rank": 30,
+      "mrr": 0.03333333333333333,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0010",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0011",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0012",
+      "rank": 4,
+      "mrr": 0.25,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0014",
+      "rank": 10,
+      "mrr": 0.1,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0015",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0016",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0017",
+      "rank": 768,
+      "mrr": 0.0013020833333333333,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0018",
+      "rank": 1324,
+      "mrr": 0.0007552870090634441,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0035",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0037",
+      "rank": 3939,
+      "mrr": 0.0002538715410002539,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0038",
+      "rank": 55,
+      "mrr": 0.01818181818181818,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0039",
+      "rank": 83,
+      "mrr": 0.012048192771084338,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0051",
+      "rank": 514,
+      "mrr": 0.0019455252918287938,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0056",
+      "rank": 424,
+      "mrr": 0.0023584905660377358,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0058",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0061",
+      "rank": 4,
+      "mrr": 0.25,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0062",
+      "rank": 1836,
+      "mrr": 0.0005446623093681918,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0063",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0066",
+      "rank": 59,
+      "mrr": 0.01694915254237288,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0068",
+      "rank": 204,
+      "mrr": 0.004901960784313725,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0069",
+      "rank": 68,
+      "mrr": 0.014705882352941176,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0070",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0071",
+      "rank": 3,
+      "mrr": 0.3333333333333333,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0072",
+      "rank": 23,
+      "mrr": 0.043478260869565216,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0073",
+      "rank": 22,
+      "mrr": 0.045454545454545456,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0075",
+      "rank": 225,
+      "mrr": 0.0044444444444444444,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0076",
+      "rank": 78,
+      "mrr": 0.01282051282051282,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0077",
+      "rank": 83,
+      "mrr": 0.012048192771084338,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0078",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0079",
+      "rank": 29,
+      "mrr": 0.034482758620689655,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0082",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0084",
+      "rank": 35,
+      "mrr": 0.02857142857142857,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Cultural_Sightseeing_q_0085",
+      "rank": 109,
+      "mrr": 0.009174311926605505,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Sustainable_Fashion_Design_q_0000",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Global_Travel_Sustainable_Fashion_Design_q_0001",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Global_Travel_Sustainable_Fashion_Design_q_0003",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Global_Travel_Sustainable_Fashion_Design_q_0004",
+      "rank": 8,
+      "mrr": 0.125,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Global_Travel_Sustainable_Fashion_Design_q_0006",
+      "rank": 3361,
+      "mrr": 0.0002975304968759298,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Sustainable_Fashion_Design_q_0007",
+      "rank": 8,
+      "mrr": 0.125,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Global_Travel_Sustainable_Fashion_Design_q_0008",
+      "rank": 56,
+      "mrr": 0.017857142857142856,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Sustainable_Fashion_Design_q_0009",
+      "rank": 260,
+      "mrr": 0.0038461538461538464,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Sustainable_Fashion_Design_q_0010",
+      "rank": 3361,
+      "mrr": 0.0002975304968759298,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Sustainable_Fashion_Design_q_0011",
+      "rank": 8,
+      "mrr": 0.125,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Global_Travel_Sustainable_Fashion_Design_q_0012",
+      "rank": 56,
+      "mrr": 0.017857142857142856,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Sustainable_Fashion_Design_q_0022",
+      "rank": 39,
+      "mrr": 0.02564102564102564,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Sustainable_Fashion_Design_q_0025",
+      "rank": 273,
+      "mrr": 0.003663003663003663,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Sustainable_Fashion_Design_q_0031",
+      "rank": 3,
+      "mrr": 0.3333333333333333,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Global_Travel_Sustainable_Fashion_Design_q_0032",
+      "rank": 224,
+      "mrr": 0.004464285714285714,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Sustainable_Fashion_Design_q_0034",
+      "rank": 4,
+      "mrr": 0.25,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Global_Travel_Sustainable_Fashion_Design_q_0035",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Global_Travel_Sustainable_Fashion_Design_q_0036",
+      "rank": 36,
+      "mrr": 0.027777777777777776,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Sustainable_Fashion_Design_q_0037",
+      "rank": 281,
+      "mrr": 0.0035587188612099642,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Sustainable_Fashion_Design_q_0038",
+      "rank": 20,
+      "mrr": 0.05,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Global_Travel_Sustainable_Fashion_Design_q_0042",
+      "rank": 98,
+      "mrr": 0.01020408163265306,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Sustainable_Fashion_Design_q_0049",
+      "rank": 230,
+      "mrr": 0.004347826086956522,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Sustainable_Fashion_Design_q_0050",
+      "rank": 310,
+      "mrr": 0.0032258064516129032,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Sustainable_Fashion_Design_q_0052",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Global_Travel_Sustainable_Fashion_Design_q_0054",
+      "rank": 4,
+      "mrr": 0.25,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Global_Travel_Sustainable_Fashion_Design_q_0055",
+      "rank": 3847,
+      "mrr": 0.0002599428125812321,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Sustainable_Fashion_Design_q_0056",
+      "rank": 75,
+      "mrr": 0.013333333333333334,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Sustainable_Fashion_Design_q_0058",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Global_Travel_Sustainable_Fashion_Design_q_0071",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Global_Travel_Sustainable_Fashion_Design_q_0073",
+      "rank": 104,
+      "mrr": 0.009615384615384616,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Global_Travel_Sustainable_Fashion_Design_q_0074",
+      "rank": 66,
+      "mrr": 0.015151515151515152,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Home_Health_Lifestyle_Product_q_0003",
+      "rank": 1042,
+      "mrr": 0.0009596928982725527,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Home_Health_Lifestyle_Product_q_0006",
+      "rank": 631,
+      "mrr": 0.001584786053882726,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Home_Health_Lifestyle_Product_q_0009",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Home_Health_Lifestyle_Product_q_0014",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Home_Health_Lifestyle_Product_q_0016",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Home_Health_Lifestyle_Product_q_0017",
+      "rank": 3,
+      "mrr": 0.3333333333333333,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Home_Health_Lifestyle_Product_q_0041",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Home_Health_Lifestyle_Product_q_0045",
+      "rank": 1824,
+      "mrr": 0.0005482456140350877,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Home_Health_Lifestyle_Product_q_0046",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Home_Health_Lifestyle_Product_q_0047",
+      "rank": 486,
+      "mrr": 0.00205761316872428,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Home_Health_Lifestyle_Product_q_0048",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Home_Health_Lifestyle_Product_q_0055",
+      "rank": 1915,
+      "mrr": 0.0005221932114882506,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Home_Health_Lifestyle_Product_q_0061",
+      "rank": 4,
+      "mrr": 0.25,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Home_Health_Lifestyle_Product_q_0064",
+      "rank": 508,
+      "mrr": 0.001968503937007874,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Home_Health_Lifestyle_Product_q_0067",
+      "rank": 88,
+      "mrr": 0.011363636363636364,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Home_Health_Lifestyle_Product_q_0071",
+      "rank": 380,
+      "mrr": 0.002631578947368421,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Home_Repair_Maintenance_Cleaning_q_0001",
+      "rank": 3563,
+      "mrr": 0.000280662363177098,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Home_Repair_Maintenance_Cleaning_q_0009",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Home_Repair_Maintenance_Cleaning_q_0014",
+      "rank": 131,
+      "mrr": 0.007633587786259542,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Home_Repair_Maintenance_Cleaning_q_0015",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Home_Repair_Maintenance_Cleaning_q_0016",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Home_Repair_Maintenance_Cleaning_q_0019",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Home_Repair_Maintenance_Cleaning_q_0020",
+      "rank": 129,
+      "mrr": 0.007751937984496124,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Home_Repair_Maintenance_Cleaning_q_0021",
+      "rank": 31,
+      "mrr": 0.03225806451612903,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Home_Repair_Maintenance_Cleaning_q_0030",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Home_Repair_Maintenance_Cleaning_q_0031",
+      "rank": 3636,
+      "mrr": 0.000275027502750275,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Home_Repair_Maintenance_Cleaning_q_0033",
+      "rank": 499,
+      "mrr": 0.002004008016032064,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Home_Repair_Maintenance_Cleaning_q_0034",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Home_Repair_Maintenance_Cleaning_q_0038",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Home_Repair_Maintenance_Cleaning_q_0041",
+      "rank": 3452,
+      "mrr": 0.00028968713789107763,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Home_Repair_Maintenance_Cleaning_q_0047",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Home_Repair_Maintenance_Cleaning_q_0048",
+      "rank": 957,
+      "mrr": 0.0010449320794148381,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Home_Repair_Maintenance_Cleaning_q_0050",
+      "rank": 3,
+      "mrr": 0.3333333333333333,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Home_Repair_Maintenance_Cleaning_q_0054",
+      "rank": 378,
+      "mrr": 0.0026455026455026454,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Home_Repair_Maintenance_Cleaning_q_0058",
+      "rank": 19,
+      "mrr": 0.05263157894736842,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Home_Repair_Maintenance_Cleaning_q_0060",
+      "rank": 231,
+      "mrr": 0.004329004329004329,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0000",
+      "rank": 4054,
+      "mrr": 0.000246669955599408,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0001",
+      "rank": 344,
+      "mrr": 0.0029069767441860465,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0002",
+      "rank": 4054,
+      "mrr": 0.000246669955599408,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0003",
+      "rank": 344,
+      "mrr": 0.0029069767441860465,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0004",
+      "rank": 780,
+      "mrr": 0.001282051282051282,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0005",
+      "rank": 4814,
+      "mrr": 0.0002077274615704196,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0010",
+      "rank": 3,
+      "mrr": 0.3333333333333333,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0011",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0013",
+      "rank": 3154,
+      "mrr": 0.0003170577045022194,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0014",
+      "rank": 233,
+      "mrr": 0.004291845493562232,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0017",
+      "rank": 233,
+      "mrr": 0.004291845493562232,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0020",
+      "rank": 3843,
+      "mrr": 0.00026021337496747333,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0021",
+      "rank": 191,
+      "mrr": 0.005235602094240838,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0022",
+      "rank": 2761,
+      "mrr": 0.0003621876131836291,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0023",
+      "rank": 34,
+      "mrr": 0.029411764705882353,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0029",
+      "rank": 14,
+      "mrr": 0.07142857142857142,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0031",
+      "rank": 33,
+      "mrr": 0.030303030303030304,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0032",
+      "rank": 4,
+      "mrr": 0.25,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0033",
+      "rank": 4,
+      "mrr": 0.25,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0035",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0038",
+      "rank": 9,
+      "mrr": 0.1111111111111111,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0039",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0040",
+      "rank": 5,
+      "mrr": 0.2,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0051",
+      "rank": 53,
+      "mrr": 0.018867924528301886,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0055",
+      "rank": 4,
+      "mrr": 0.25,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0057",
+      "rank": 3,
+      "mrr": 0.3333333333333333,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0061",
+      "rank": 9,
+      "mrr": 0.1111111111111111,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0062",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0066",
+      "rank": 713,
+      "mrr": 0.001402524544179523,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0067",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0068",
+      "rank": 594,
+      "mrr": 0.0016835016835016834,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0069",
+      "rank": 1087,
+      "mrr": 0.0009199632014719411,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0070",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0072",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0073",
+      "rank": 22,
+      "mrr": 0.045454545454545456,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0079",
+      "rank": 13,
+      "mrr": 0.07692307692307693,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Landscape_Travel_Architecture_Nature_q_0091",
+      "rank": 81,
+      "mrr": 0.012345679012345678,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Music_Dance_Theater_Performance_Learning_q_0001",
+      "rank": 7,
+      "mrr": 0.14285714285714285,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Music_Dance_Theater_Performance_Learning_q_0003",
+      "rank": 48,
+      "mrr": 0.020833333333333332,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Music_Dance_Theater_Performance_Learning_q_0005",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Music_Dance_Theater_Performance_Learning_q_0006",
+      "rank": 379,
+      "mrr": 0.002638522427440633,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Music_Dance_Theater_Performance_Learning_q_0009",
+      "rank": 69,
+      "mrr": 0.014492753623188406,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Music_Dance_Theater_Performance_Learning_q_0014",
+      "rank": 139,
+      "mrr": 0.007194244604316547,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Music_Dance_Theater_Performance_Learning_q_0015",
+      "rank": 3,
+      "mrr": 0.3333333333333333,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Music_Dance_Theater_Performance_Learning_q_0028",
+      "rank": 630,
+      "mrr": 0.0015873015873015873,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Music_Dance_Theater_Performance_Learning_q_0030",
+      "rank": 4,
+      "mrr": 0.25,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Music_Dance_Theater_Performance_Learning_q_0031",
+      "rank": 3,
+      "mrr": 0.3333333333333333,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Music_Dance_Theater_Performance_Learning_q_0032",
+      "rank": 3,
+      "mrr": 0.3333333333333333,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Music_Dance_Theater_Performance_Learning_q_0033",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Music_Dance_Theater_Performance_Learning_q_0036",
+      "rank": 14,
+      "mrr": 0.07142857142857142,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Music_Dance_Theater_Performance_Learning_q_0037",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Music_Dance_Theater_Performance_Learning_q_0043",
+      "rank": 3790,
+      "mrr": 0.0002638522427440633,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Music_Dance_Theater_Performance_Learning_q_0045",
+      "rank": 177,
+      "mrr": 0.005649717514124294,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Music_Dance_Theater_Performance_Learning_q_0047",
+      "rank": 43,
+      "mrr": 0.023255813953488372,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Music_Dance_Theater_Performance_Learning_q_0048",
+      "rank": 1668,
+      "mrr": 0.0005995203836930455,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Music_Dance_Theater_Performance_Learning_q_0054",
+      "rank": 899,
+      "mrr": 0.0011123470522803114,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Music_Dance_Theater_Performance_Learning_q_0055",
+      "rank": 1081,
+      "mrr": 0.0009250693802035153,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Nature_Economics_Programming_Student_Life_q_0001",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Nature_Economics_Programming_Student_Life_q_0002",
+      "rank": 898,
+      "mrr": 0.0011135857461024498,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Nature_Economics_Programming_Student_Life_q_0010",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Nature_Economics_Programming_Student_Life_q_0017",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Nature_Economics_Programming_Student_Life_q_0018",
+      "rank": 3,
+      "mrr": 0.3333333333333333,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Nature_Economics_Programming_Student_Life_q_0019",
+      "rank": 16,
+      "mrr": 0.0625,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Nature_Economics_Programming_Student_Life_q_0026",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Nature_Economics_Programming_Student_Life_q_0028",
+      "rank": 8,
+      "mrr": 0.125,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Nature_Economics_Programming_Student_Life_q_0029",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Nature_Economics_Programming_Student_Life_q_0030",
+      "rank": 27,
+      "mrr": 0.037037037037037035,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Nature_Economics_Programming_Student_Life_q_0032",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Nature_Economics_Programming_Student_Life_q_0034",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Nature_Economics_Programming_Student_Life_q_0037",
+      "rank": 45,
+      "mrr": 0.022222222222222223,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Nature_Economics_Programming_Student_Life_q_0038",
+      "rank": 29,
+      "mrr": 0.034482758620689655,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Nature_Economics_Programming_Student_Life_q_0039",
+      "rank": 9,
+      "mrr": 0.1111111111111111,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Nature_Economics_Programming_Student_Life_q_0040",
+      "rank": 13,
+      "mrr": 0.07692307692307693,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Nature_Economics_Programming_Student_Life_q_0041",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Nature_Economics_Programming_Student_Life_q_0042",
+      "rank": 18,
+      "mrr": 0.05555555555555555,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Nature_Economics_Programming_Student_Life_q_0043",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Nature_Economics_Programming_Student_Life_q_0045",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Nature_Economics_Programming_Student_Life_q_0059",
+      "rank": 378,
+      "mrr": 0.0026455026455026454,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Nature_Economics_Programming_Student_Life_q_0060",
+      "rank": 43,
+      "mrr": 0.023255813953488372,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Nature_Economics_Programming_Student_Life_q_0069",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Nature_Economics_Programming_Student_Life_q_0070",
+      "rank": 17,
+      "mrr": 0.058823529411764705,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Nature_Economics_Programming_Student_Life_q_0078",
+      "rank": 4,
+      "mrr": 0.25,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Nature_Economics_Programming_Student_Life_q_0095",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Nature_Economics_Programming_Student_Life_q_0097",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Nature_Economics_Programming_Student_Life_q_0098",
+      "rank": 836,
+      "mrr": 0.0011961722488038277,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Nature_Economics_Programming_Student_Life_q_0099",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Nature_Economics_Programming_Student_Life_q_0101",
+      "rank": 75,
+      "mrr": 0.013333333333333334,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Nature_Economics_Programming_Student_Life_q_0120",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Nature_Economics_Programming_Student_Life_q_0121",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Nature_Economics_Programming_Student_Life_q_0123",
+      "rank": 8,
+      "mrr": 0.125,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Parenting_Commuting_Hobbies_Travel_Gear_q_0001",
+      "rank": 17,
+      "mrr": 0.058823529411764705,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Parenting_Commuting_Hobbies_Travel_Gear_q_0005",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Parenting_Commuting_Hobbies_Travel_Gear_q_0006",
+      "rank": 62,
+      "mrr": 0.016129032258064516,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Parenting_Commuting_Hobbies_Travel_Gear_q_0007",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Parenting_Commuting_Hobbies_Travel_Gear_q_0009",
+      "rank": 674,
+      "mrr": 0.001483679525222552,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Parenting_Commuting_Hobbies_Travel_Gear_q_0010",
+      "rank": 241,
+      "mrr": 0.004149377593360996,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Parenting_Commuting_Hobbies_Travel_Gear_q_0011",
+      "rank": 678,
+      "mrr": 0.0014749262536873156,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Parenting_Commuting_Hobbies_Travel_Gear_q_0012",
+      "rank": 819,
+      "mrr": 0.001221001221001221,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Parenting_Commuting_Hobbies_Travel_Gear_q_0013",
+      "rank": 5,
+      "mrr": 0.2,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Parenting_Commuting_Hobbies_Travel_Gear_q_0014",
+      "rank": 2661,
+      "mrr": 0.0003757985719654265,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Parenting_Commuting_Hobbies_Travel_Gear_q_0019",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Parenting_Commuting_Hobbies_Travel_Gear_q_0024",
+      "rank": 35,
+      "mrr": 0.02857142857142857,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Parenting_Commuting_Hobbies_Travel_Gear_q_0025",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Parenting_Commuting_Hobbies_Travel_Gear_q_0027",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Parenting_Commuting_Hobbies_Travel_Gear_q_0028",
+      "rank": 411,
+      "mrr": 0.0024330900243309003,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Parenting_Commuting_Hobbies_Travel_Gear_q_0029",
+      "rank": 22,
+      "mrr": 0.045454545454545456,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Parenting_Commuting_Hobbies_Travel_Gear_q_0033",
+      "rank": 21,
+      "mrr": 0.047619047619047616,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Parenting_Commuting_Hobbies_Travel_Gear_q_0038",
+      "rank": 3,
+      "mrr": 0.3333333333333333,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Parenting_Commuting_Hobbies_Travel_Gear_q_0042",
+      "rank": 266,
+      "mrr": 0.0037593984962406013,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Parenting_Commuting_Hobbies_Travel_Gear_q_0043",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Parenting_Commuting_Hobbies_Travel_Gear_q_0046",
+      "rank": 500,
+      "mrr": 0.002,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Parenting_Commuting_Hobbies_Travel_Gear_q_0047",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Parenting_Commuting_Hobbies_Travel_Gear_q_0050",
+      "rank": 592,
+      "mrr": 0.0016891891891891893,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Parenting_Commuting_Hobbies_Travel_Gear_q_0052",
+      "rank": 449,
+      "mrr": 0.0022271714922048997,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Parenting_Commuting_Hobbies_Travel_Gear_q_0053",
+      "rank": 291,
+      "mrr": 0.003436426116838488,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Parenting_Commuting_Hobbies_Travel_Gear_q_0054",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Parenting_Commuting_Hobbies_Travel_Gear_q_0058",
+      "rank": 227,
+      "mrr": 0.004405286343612335,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Parenting_Commuting_Hobbies_Travel_Gear_q_0059",
+      "rank": 1552,
+      "mrr": 0.0006443298969072165,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Parenting_Commuting_Hobbies_Travel_Gear_q_0073",
+      "rank": 43,
+      "mrr": 0.023255813953488372,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Parenting_Commuting_Hobbies_Travel_Gear_q_0074",
+      "rank": 108,
+      "mrr": 0.009259259259259259,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Parenting_Commuting_Hobbies_Travel_Gear_q_0081",
+      "rank": 35,
+      "mrr": 0.02857142857142857,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0000",
+      "rank": 9,
+      "mrr": 0.1111111111111111,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0001",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0002",
+      "rank": 63,
+      "mrr": 0.015873015873015872,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0004",
+      "rank": 3,
+      "mrr": 0.3333333333333333,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0007",
+      "rank": 42,
+      "mrr": 0.023809523809523808,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0008",
+      "rank": 40,
+      "mrr": 0.025,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0039",
+      "rank": 3,
+      "mrr": 0.3333333333333333,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0040",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0042",
+      "rank": 10,
+      "mrr": 0.1,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0044",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0046",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0061",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0062",
+      "rank": 53,
+      "mrr": 0.018867924528301886,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0063",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0065",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0066",
+      "rank": 11,
+      "mrr": 0.09090909090909091,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0068",
+      "rank": 34,
+      "mrr": 0.029411764705882353,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0070",
+      "rank": 34,
+      "mrr": 0.029411764705882353,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0071",
+      "rank": 33,
+      "mrr": 0.030303030303030304,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0072",
+      "rank": 30,
+      "mrr": 0.03333333333333333,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0073",
+      "rank": 47,
+      "mrr": 0.02127659574468085,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0074",
+      "rank": 659,
+      "mrr": 0.0015174506828528073,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0075",
+      "rank": 3725,
+      "mrr": 0.00026845637583892615,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0076",
+      "rank": 3734,
+      "mrr": 0.0002678093197643278,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0079",
+      "rank": 4,
+      "mrr": 0.25,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0080",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0082",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0083",
+      "rank": 3,
+      "mrr": 0.3333333333333333,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0084",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0086",
+      "rank": 46,
+      "mrr": 0.021739130434782608,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0104",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0105",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0107",
+      "rank": 7,
+      "mrr": 0.14285714285714285,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0127",
+      "rank": 11,
+      "mrr": 0.09090909090909091,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0128",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0129",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0131",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0132",
+      "rank": 1176,
+      "mrr": 0.0008503401360544217,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0134",
+      "rank": 5,
+      "mrr": 0.2,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0146",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0159",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0165",
+      "rank": 33,
+      "mrr": 0.030303030303030304,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0166",
+      "rank": 24,
+      "mrr": 0.041666666666666664,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0167",
+      "rank": 14,
+      "mrr": 0.07142857142857142,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0169",
+      "rank": 17,
+      "mrr": 0.058823529411764705,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0170",
+      "rank": 4,
+      "mrr": 0.25,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0171",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0172",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0173",
+      "rank": 26,
+      "mrr": 0.038461538461538464,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0174",
+      "rank": 8,
+      "mrr": 0.125,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0175",
+      "rank": 49,
+      "mrr": 0.02040816326530612,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0176",
+      "rank": 3,
+      "mrr": 0.3333333333333333,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0179",
+      "rank": 3,
+      "mrr": 0.3333333333333333,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0181",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0182",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0183",
+      "rank": 34,
+      "mrr": 0.029411764705882353,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0185",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0186",
+      "rank": 37,
+      "mrr": 0.02702702702702703,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0187",
+      "rank": 93,
+      "mrr": 0.010752688172043012,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Python_Botany_AI_Student_Life_q_0191",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Real_Estate_Home_Decor_DIY_Lifestyle_q_0004",
+      "rank": 1378,
+      "mrr": 0.000725689404934688,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Real_Estate_Home_Decor_DIY_Lifestyle_q_0005",
+      "rank": 8,
+      "mrr": 0.125,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Real_Estate_Home_Decor_DIY_Lifestyle_q_0007",
+      "rank": 3152,
+      "mrr": 0.00031725888324873094,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Real_Estate_Home_Decor_DIY_Lifestyle_q_0010",
+      "rank": 6,
+      "mrr": 0.16666666666666666,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Real_Estate_Home_Decor_DIY_Lifestyle_q_0011",
+      "rank": 1838,
+      "mrr": 0.000544069640914037,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Real_Estate_Home_Decor_DIY_Lifestyle_q_0016",
+      "rank": 1223,
+      "mrr": 0.0008176614881439084,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Real_Estate_Home_Decor_DIY_Lifestyle_q_0022",
+      "rank": 939,
+      "mrr": 0.0010649627263045794,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Real_Estate_Home_Decor_DIY_Lifestyle_q_0023",
+      "rank": 323,
+      "mrr": 0.0030959752321981426,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Real_Estate_Home_Decor_DIY_Lifestyle_q_0026",
+      "rank": 404,
+      "mrr": 0.0024752475247524753,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Real_Estate_Home_Decor_DIY_Lifestyle_q_0027",
+      "rank": 63,
+      "mrr": 0.015873015873015872,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Real_Estate_Home_Decor_DIY_Lifestyle_q_0028",
+      "rank": 458,
+      "mrr": 0.002183406113537118,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Real_Estate_Home_Decor_DIY_Lifestyle_q_0030",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Real_Estate_Home_Decor_DIY_Lifestyle_q_0035",
+      "rank": 7,
+      "mrr": 0.14285714285714285,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Real_Estate_Home_Decor_DIY_Lifestyle_q_0038",
+      "rank": 3,
+      "mrr": 0.3333333333333333,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Real_Estate_Home_Decor_DIY_Lifestyle_q_0043",
+      "rank": 12,
+      "mrr": 0.08333333333333333,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Real_Estate_Home_Decor_DIY_Lifestyle_q_0055",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Real_Estate_Home_Decor_DIY_Lifestyle_q_0056",
+      "rank": 3,
+      "mrr": 0.3333333333333333,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Real_Estate_Home_Decor_DIY_Lifestyle_q_0057",
+      "rank": 1779,
+      "mrr": 0.0005621135469364812,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Real_Estate_Home_Decor_DIY_Lifestyle_q_0058",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Real_Estate_Home_Decor_DIY_Lifestyle_q_0059",
+      "rank": 13,
+      "mrr": 0.07692307692307693,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Real_Estate_Home_Decor_DIY_Lifestyle_q_0061",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Real_Estate_Home_Decor_DIY_Lifestyle_q_0062",
+      "rank": 600,
+      "mrr": 0.0016666666666666668,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Real_Estate_Home_Decor_DIY_Lifestyle_q_0063",
+      "rank": 2793,
+      "mrr": 0.00035803795202291446,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Real_Estate_Home_Decor_DIY_Lifestyle_q_0065",
+      "rank": 283,
+      "mrr": 0.0035335689045936395,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Real_Estate_Home_Decor_DIY_Lifestyle_q_0068",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Real_Estate_Home_Decor_DIY_Lifestyle_q_0069",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Real_Estate_Home_Decor_DIY_Lifestyle_q_0070",
+      "rank": 95,
+      "mrr": 0.010526315789473684,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Real_Estate_Home_Decor_DIY_Lifestyle_q_0071",
+      "rank": 41,
+      "mrr": 0.024390243902439025,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Real_Estate_Home_Decor_DIY_Lifestyle_q_0072",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Technology_Ethics_Future_Society_q_0001",
+      "rank": 2,
+      "mrr": 0.5,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Technology_Ethics_Future_Society_q_0004",
+      "rank": 3,
+      "mrr": 0.3333333333333333,
+      "hit@1": 0,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Technology_Ethics_Future_Society_q_0006",
+      "rank": 341,
+      "mrr": 0.002932551319648094,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Technology_Ethics_Future_Society_q_0009",
+      "rank": 4047,
+      "mrr": 0.00024709661477637757,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Technology_Ethics_Future_Society_q_0010",
+      "rank": 598,
+      "mrr": 0.0016722408026755853,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Technology_Ethics_Future_Society_q_0014",
+      "rank": 296,
+      "mrr": 0.0033783783783783786,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Technology_Ethics_Future_Society_q_0015",
+      "rank": 1146,
+      "mrr": 0.0008726003490401396,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Technology_Ethics_Future_Society_q_0017",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Technology_Ethics_Future_Society_q_0018",
+      "rank": 4349,
+      "mrr": 0.00022993791676247414,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Technology_Ethics_Future_Society_q_0019",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Technology_Ethics_Future_Society_q_0020",
+      "rank": 1420,
+      "mrr": 0.0007042253521126761,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Technology_Ethics_Future_Society_q_0023",
+      "rank": 889,
+      "mrr": 0.0011248593925759281,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Technology_Ethics_Future_Society_q_0025",
+      "rank": 165,
+      "mrr": 0.006060606060606061,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Technology_Ethics_Future_Society_q_0026",
+      "rank": 244,
+      "mrr": 0.004098360655737705,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Technology_Ethics_Future_Society_q_0028",
+      "rank": 37,
+      "mrr": 0.02702702702702703,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Technology_Ethics_Future_Society_q_0042",
+      "rank": 1,
+      "mrr": 1.0,
+      "hit@1": 1,
+      "hit@5": 1,
+      "hit@10": 1,
+      "hit@20": 1
+    },
+    {
+      "query_id": "Technology_Ethics_Future_Society_q_0043",
+      "rank": 69,
+      "mrr": 0.014492753623188406,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    },
+    {
+      "query_id": "Technology_Ethics_Future_Society_q_0044",
+      "rank": 421,
+      "mrr": 0.0023752969121140144,
+      "hit@1": 0,
+      "hit@5": 0,
+      "hit@10": 0,
+      "hit@20": 0
+    }
+  ]
+}
