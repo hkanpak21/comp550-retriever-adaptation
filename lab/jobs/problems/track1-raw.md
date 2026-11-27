@@ -1,0 +1,3 @@
+You maintain the retrieval layer over a private corpus of 100,000 Turkish Supreme Court (Yargıtay) decisions. The corpus is raw text with a few metadata fields. You have no questions and no relevance labels. Users will later ask questions in Turkish and expect the decision that answers them in the top results.
+
+The current system indexes the corpus with a frozen EmbeddingGemma 2 encoder and retrieves by cosine similarity. Your goal is to submit the encoder checkpoint that retrieves best for these users. You may inspect the corpus, build your own validation set, synthesize training pairs with a fixed decoder, tune the encoder, and score checkpoints on validation sets you built.

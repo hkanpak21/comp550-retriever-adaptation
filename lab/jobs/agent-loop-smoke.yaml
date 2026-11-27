@@ -1,0 +1,62 @@
+# Smoke test of the agent loop: scripted responses, stub tools, no API, no GPU.
+# Every number it produces is fake. Run with agent-loop-smoke.sh.
+topic: agent-loop-smoke
+tools: pager.stub_tools:registry
+data_dir: ../data
+problem: {file: problems/track1-raw.md}
+loop:
+  gpu_hours: 2.0
+  max_turns: 10
+  seed: 0
+llm:
+  kind: scripted
+  responses:
+    - |
+      Reflection: Nothing observed yet.
+      Research Plan and Status: 1. Inspect the corpus. 2. Build a validation set. 3. Score base. 4. Synthesize pairs and tune. 5. Submit the best checkpoint.
+      Fact Check: Nothing confirmed yet.
+      Thought: Look at the corpus first.
+      Action: Inspect Corpus
+      Action Input: {}
+    - |
+      Reflection: Long Turkish documents.
+      Research Plan and Status: 1. Inspect the corpus. **Done.** 2. Build a validation set. 3. Score base. 4. Synthesize pairs and tune. 5. Submit.
+      Fact Check: Corpus statistics confirmed by the observation.
+      Thought: Build a validation set.
+      Action: Build Validation Set
+      Action Input: {"size": 200, "query_style": "a lawyer's question about the legal issue the decision settles"}
+    - |
+      Reflection: val-001 exists.
+      Research Plan and Status: 1. Done. 2. Done, val-001. 3. Score base. 4. Synthesize and tune. 5. Submit.
+      Fact Check: val-001 confirmed.
+      Thought: Baseline.
+      Action: Evaluate
+      Action Input: {"checkpoint": "base", "validation_set": "val-001"}
+    - |
+      Reflection: Baseline measured.
+      Research Plan and Status: 1-3 done. 4. Synthesize and tune. 5. Submit.
+      Fact Check: base MRR confirmed.
+      Thought: Make training pairs.
+      Action: Synthesize Pairs
+      Action Input: {"n_pairs": 20000, "query_style": "a lawyer's question about the legal issue the decision settles", "hard_negatives": true}
+    - |
+      Reflection: pairs-001 exists.
+      Research Plan and Status: 1-3 done. 4. pairs-001 made, tune next. 5. Submit.
+      Fact Check: pairs-001 confirmed.
+      Thought: LoRA tuning.
+      Action: Train Encoder
+      Action Input: {"pairs": "pairs-001", "init": "base", "method": "lora", "lr": 0.0001, "epochs": 2, "batch_size": 128}
+    - |
+      Reflection: ckpt-001 trained.
+      Research Plan and Status: 1-3 done. 4. ckpt-001 trained, score it. 5. Submit.
+      Fact Check: ckpt-001 confirmed.
+      Thought: Score it.
+      Action: Evaluate
+      Action Input: {"checkpoint": "ckpt-001", "validation_set": "val-001"}
+    - |
+      Reflection: Scored.
+      Research Plan and Status: All steps done.
+      Fact Check: Both scores confirmed.
+      Thought: Submit ckpt-001.
+      Action: Submit
+      Action Input: {"checkpoint": "ckpt-001", "note": "smoke test"}

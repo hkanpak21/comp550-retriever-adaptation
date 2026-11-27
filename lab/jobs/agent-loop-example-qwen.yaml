@@ -1,0 +1,23 @@
+# Template for a real run. The model and provider are placeholders until the
+# model list for the first suite is fixed. The key is read from the named
+# environment variable and never written to a file.
+topic: agent-loop-example-qwen
+tools: pager.stub_tools:registry     # replace with the real registry
+data_dir: ../data/track1
+problem: {file: problems/track1-raw.md}
+loop:
+  gpu_hours: 4.0
+  max_turns: 50
+  show_turn_cap: true
+  steps_in_context: 3
+  observation_steps_in_context: 3
+  max_observation_chars: 5000
+  max_arg_chars: 500
+  seed: 0
+llm:
+  kind: openai
+  model: qwen/qwen3-30b-a3b-instruct-2507
+  base_url: https://openrouter.ai/api/v1
+  api_key_env: OPENROUTER_API_KEY
+  temperature: 0.6
+  max_tokens: 4096
