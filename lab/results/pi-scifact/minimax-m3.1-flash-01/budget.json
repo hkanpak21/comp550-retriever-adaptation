@@ -1,0 +1,132 @@
+{
+ "limit_s": 5400.0,
+ "used_s": 3628.6345252037045,
+ "jobs": [
+  {
+   "job": "minimax-m3.1-flash-01-job001",
+   "script": "scripts/generate_queries.py",
+   "inputs": [
+    "corpus/corpus.jsonl"
+   ],
+   "outputs": [
+    "generated/generated_queries.jsonl"
+   ],
+   "rc": 0,
+   "gpu_s": 1322.5,
+   "gpu": "A100",
+   "timed_out": false,
+   "ended": "2026-11-29 15:41:44"
+  },
+  {
+   "job": "minimax-m3.1-flash-01-job002",
+   "script": "scripts/generate_queries.py",
+   "inputs": [
+    "corpus/corpus.jsonl"
+   ],
+   "outputs": [
+    "generated/generated_queries.jsonl"
+   ],
+   "rc": 3,
+   "gpu_s": 0.0,
+   "gpu": "",
+   "timed_out": false,
+   "ended": "2026-11-29 16:13:44"
+  },
+  {
+   "job": "minimax-m3.1-flash-01-job004",
+   "script": "scripts/generate_queries.py",
+   "inputs": [
+    "corpus/corpus.jsonl"
+   ],
+   "outputs": [
+    "generated/generated_queries.jsonl"
+   ],
+   "rc": 1,
+   "gpu_s": 77.3,
+   "gpu": "A100",
+   "timed_out": false,
+   "ended": "2026-11-29 16:57:11"
+  },
+  {
+   "job": "minimax-m3.1-flash-01-job006",
+   "script": "scripts/generate_queries.py",
+   "inputs": [
+    "corpus/corpus.jsonl"
+   ],
+   "outputs": [
+    "generated/generated_queries.jsonl"
+   ],
+   "rc": 1,
+   "gpu_s": 282.1,
+   "gpu": "L4",
+   "timed_out": false,
+   "ended": "2026-11-29 17:35:56"
+  },
+  {
+   "job": "minimax-m3.1-flash-01-job007",
+   "script": "?",
+   "inputs": [],
+   "outputs": [],
+   "rc": -9,
+   "gpu_s": 544.1,
+   "gpu": "L4",
+   "timed_out": false,
+   "ended": "2026-11-29 23:01:15",
+   "note": "charged and released by the reconciler: the gpu client was gone"
+  },
+  {
+   "job": "minimax-m3.1-flash-01-job008",
+   "script": "scripts/save_baseline.py",
+   "inputs": [],
+   "outputs": [
+    "submission/model"
+   ],
+   "rc": 1,
+   "gpu_s": 123.8,
+   "gpu": "T4",
+   "timed_out": false,
+   "ended": "2026-11-29 23:16:17"
+  },
+  {
+   "job": "minimax-m3.1-flash-01-job009",
+   "script": "scripts/save_baseline.py",
+   "inputs": [],
+   "outputs": [
+    "submission/model"
+   ],
+   "rc": 0,
+   "gpu_s": 212.7,
+   "gpu": "T4",
+   "timed_out": false,
+   "ended": "2026-11-29 23:23:19"
+  },
+  {
+   "job": "minimax-m3.1-flash-01-job010",
+   "script": "scripts/generate_queries.py",
+   "inputs": [
+    "corpus/corpus.jsonl"
+   ],
+   "outputs": [
+    "generated_queries.jsonl"
+   ],
+   "rc": 0,
+   "gpu_s": 316.9,
+   "gpu": "A100",
+   "timed_out": false,
+   "ended": "2026-11-29 23:29:28"
+  },
+  {
+   "job": "minimax-m3.1-flash-01-job011",
+   "script": "?",
+   "inputs": [],
+   "outputs": [],
+   "rc": -9,
+   "gpu_s": 749.3,
+   "gpu": "T4",
+   "timed_out": false,
+   "ended": "2026-11-29 23:47:03",
+   "note": "charged and released by the reconciler: the gpu client was gone"
+  }
+ ],
+ "counter": 11
+}

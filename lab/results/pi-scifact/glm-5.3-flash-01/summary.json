@@ -1,0 +1,39 @@
+{
+ "name": "glm-5.3-flash-01",
+ "model": "z-ai/glm-5.3-flash",
+ "reason": "agent stopped",
+ "wall_s": 32669,
+ "heldout": {
+  "hit1": 0.7733,
+  "hit10": 0.9467,
+  "mrr": 0.8288,
+  "ci95": {
+   "hit1": [
+    0.7233,
+    0.82
+   ],
+   "hit10": [
+    0.92,
+    0.97
+   ],
+   "mrr": [
+    0.7892,
+    0.8646
+   ]
+  },
+  "n": 300,
+  "scored_as": "frozen"
+ },
+ "gpu_hours": 1.004,
+ "gpu_jobs": 13,
+ "usage": {
+  "turns": 45,
+  "tool_calls": 44,
+  "input": 268307,
+  "output": 38185,
+  "cache_read": 1120320,
+  "cost": 0.0465,
+  "errors": 4
+ },
+ "audit_hits": 0
+}

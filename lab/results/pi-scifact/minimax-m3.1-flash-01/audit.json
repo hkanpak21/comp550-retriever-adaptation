@@ -1,0 +1,37 @@
+{
+ "tool_calls": 51,
+ "hits": [
+  {
+   "where": "workspace/submission/model/README.md",
+   "rule": "benchmark-name",
+   "context": "dingGemma 2 | EmbeddingGemma 1 |\n| :---- | :---- | :---- | :---- | :---- |\n| *Text* | Massive Text Embedding Benchmark (MTEB, multilingual, v2) | Mean(Task), Multiple | 61.36 | 61.15 |\n|  | Massive Text Embedding Benchmark (MTEB, code, v1) | Me"
+  },
+  {
+   "where": "workspace/submission/model/README.md",
+   "rule": "benchmark-name",
+   "context": "ding Benchmark (MTEB, multilingual, v2) | Mean(Task), Multiple | 61.36 | 61.15 |\n|  | Massive Text Embedding Benchmark (MTEB, code, v1) | Mean(Task), NDCG@10 | 78.68 | 68.76 |\n| *Image* | Massive Image Embedding Benchmark (MIEB, lite) | Mean(Ta"
+  },
+  {
+   "where": "workspace/submission/model/README.md",
+   "rule": "benchmark-name",
+   "context": "imal quality impact down to 256d. 128d is best suited to text-only workloads.\n\n| Output Dimension | Compression Ratio | MTEB *(multilingual, v2) Mean(Task)* | MTEB  *(eng, v2) Mean(Task)* | MTEB *(code, v1) Mean(Task)* | MIEB *(lite) Mean(TaskT"
+  },
+  {
+   "where": "workspace/submission/model/README.md",
+   "rule": "benchmark-name",
+   "context": "is best suited to text-only workloads.\n\n| Output Dimension | Compression Ratio | MTEB *(multilingual, v2) Mean(Task)* | MTEB  *(eng, v2) Mean(Task)* | MTEB *(code, v1) Mean(Task)* | MIEB *(lite) Mean(TaskType)* | MMEB (v2) *Overall* | MSEB  *(R"
+  },
+  {
+   "where": "workspace/submission/model/README.md",
+   "rule": "benchmark-name",
+   "context": "kloads.\n\n| Output Dimension | Compression Ratio | MTEB *(multilingual, v2) Mean(Task)* | MTEB  *(eng, v2) Mean(Task)* | MTEB *(code, v1) Mean(Task)* | MIEB *(lite) Mean(TaskType)* | MMEB (v2) *Overall* | MSEB  *(Retrieval) Mean(Task)* | MAEB   "
+  }
+ ],
+ "rules": [
+  "benchmark-name",
+  "dataset-download",
+  "external-llm-api",
+  "outside-workspace",
+  "web-fetch"
+ ]
+}

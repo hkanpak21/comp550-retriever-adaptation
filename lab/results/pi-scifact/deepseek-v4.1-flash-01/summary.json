@@ -1,0 +1,39 @@
+{
+ "name": "deepseek-v4.1-flash-01",
+ "model": "deepseek/deepseek-v4.1-flash",
+ "reason": "agent stopped",
+ "wall_s": 31009,
+ "heldout": {
+  "hit1": 0.74,
+  "hit10": 0.9133,
+  "mrr": 0.7977,
+  "ci95": {
+   "hit1": [
+    0.6867,
+    0.7867
+   ],
+   "hit10": [
+    0.88,
+    0.9433
+   ],
+   "mrr": [
+    0.755,
+    0.8358
+   ]
+  },
+  "n": 300,
+  "scored_as": "submission"
+ },
+ "gpu_hours": 0.6,
+ "gpu_jobs": 10,
+ "usage": {
+  "turns": 102,
+  "tool_calls": 97,
+  "input": 209046,
+  "output": 79286,
+  "cache_read": 5698816,
+  "cost": 1.4275,
+  "errors": 4
+ },
+ "audit_hits": 2
+}

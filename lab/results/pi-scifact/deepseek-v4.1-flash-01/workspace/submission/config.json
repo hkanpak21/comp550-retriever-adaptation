@@ -1,0 +1,5 @@
+{
+ "query_prompt": "task: search result | query: ",
+ "document_prompt": "title: {title} | text: ",
+ "max_seq_length": 1024
+}

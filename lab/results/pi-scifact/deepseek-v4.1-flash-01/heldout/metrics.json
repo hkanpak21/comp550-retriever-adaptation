@@ -1,0 +1,30 @@
+{
+ "hit1": 0.74,
+ "hit10": 0.9133,
+ "mrr": 0.7977,
+ "ci95": {
+  "hit1": [
+   0.6867,
+   0.7867
+  ],
+  "hit10": [
+   0.88,
+   0.9433
+  ],
+  "mrr": [
+   0.755,
+   0.8358
+  ]
+ },
+ "n": 300,
+ "scored_as": "submission",
+ "config": {
+  "model": "google/embeddinggemma-2",
+  "adapter": "submission/model",
+  "query_prompt": "task: search result | query: ",
+  "document_prompt": "title: {title} | text: ",
+  "max_seq_length": 1024
+ },
+ "scoring_gpu_seconds": 207.6,
+ "scoring_gpu": "L4"
+}

@@ -1,0 +1,214 @@
+{
+ "limit_s": 5400.0,
+ "used_s": 3614.3566426753996,
+ "jobs": [
+  {
+   "job": "glm-5.3-flash-01-job001",
+   "script": "job1.py",
+   "inputs": [
+    "corpus/corpus.jsonl"
+   ],
+   "outputs": [
+    "out"
+   ],
+   "rc": 1,
+   "gpu_s": 76.6,
+   "gpu": "A100",
+   "timed_out": false,
+   "ended": "2026-11-29 15:09:09"
+  },
+  {
+   "job": "glm-5.3-flash-01-job002",
+   "script": "job1.py",
+   "inputs": [
+    "corpus/corpus.jsonl"
+   ],
+   "outputs": [
+    "out"
+   ],
+   "rc": 3,
+   "gpu_s": 0.0,
+   "gpu": "",
+   "timed_out": false,
+   "ended": "2026-11-29 15:39:47"
+  },
+  {
+   "job": "glm-5.3-flash-01-job003",
+   "script": "job1.py",
+   "inputs": [
+    "corpus/corpus.jsonl"
+   ],
+   "outputs": [
+    "out"
+   ],
+   "rc": 1,
+   "gpu_s": 76.9,
+   "gpu": "A100",
+   "timed_out": false,
+   "ended": "2026-11-29 15:53:37"
+  },
+  {
+   "job": "glm-5.3-flash-01-job004",
+   "script": "job1.py",
+   "inputs": [
+    "corpus/corpus.jsonl"
+   ],
+   "outputs": [
+    "out"
+   ],
+   "rc": 0,
+   "gpu_s": 734.4,
+   "gpu": "A100",
+   "timed_out": false,
+   "ended": "2026-11-29 16:20:43"
+  },
+  {
+   "job": "glm-5.3-flash-01-job005",
+   "script": "diag.py",
+   "inputs": [
+    "corpus/corpus.jsonl",
+    "out/queries.jsonl"
+   ],
+   "outputs": [
+    "out"
+   ],
+   "rc": 1,
+   "gpu_s": 71.5,
+   "gpu": "L4",
+   "timed_out": false,
+   "ended": "2026-11-29 16:28:49"
+  },
+  {
+   "job": "glm-5.3-flash-01-job007",
+   "script": "job2.py",
+   "inputs": [
+    "corpus/corpus.jsonl",
+    "out/queries.jsonl",
+    "out/negatives.json"
+   ],
+   "outputs": [
+    "out"
+   ],
+   "rc": 1,
+   "gpu_s": 83.1,
+   "gpu": "L4",
+   "timed_out": false,
+   "ended": "2026-11-29 17:27:58"
+  },
+  {
+   "job": "glm-5.3-flash-01-job008",
+   "script": "job2.py",
+   "inputs": [
+    "corpus/corpus.jsonl",
+    "out/queries.jsonl",
+    "out/negatives.json"
+   ],
+   "outputs": [
+    "out"
+   ],
+   "rc": 3,
+   "gpu_s": 0.0,
+   "gpu": "",
+   "timed_out": false,
+   "ended": "2026-11-29 19:20:20"
+  },
+  {
+   "job": "glm-5.3-flash-01-job009",
+   "script": "job2.py",
+   "inputs": [
+    "corpus/corpus.jsonl",
+    "out/queries.jsonl",
+    "out/negatives.json"
+   ],
+   "outputs": [
+    "out"
+   ],
+   "rc": 1,
+   "gpu_s": 74.2,
+   "gpu": "A100",
+   "timed_out": false,
+   "ended": "2026-11-29 22:42:19"
+  },
+  {
+   "job": "glm-5.3-flash-01-job010",
+   "script": "job2.py",
+   "inputs": [
+    "corpus/corpus.jsonl",
+    "out/queries.jsonl",
+    "out/negatives.json"
+   ],
+   "outputs": [
+    "out"
+   ],
+   "rc": 1,
+   "gpu_s": 96.7,
+   "gpu": "L4",
+   "timed_out": false,
+   "ended": "2026-11-29 22:51:15"
+  },
+  {
+   "job": "glm-5.3-flash-01-job011",
+   "script": "job2.py",
+   "inputs": [
+    "corpus/corpus.jsonl",
+    "out/queries.jsonl",
+    "out/negatives.json"
+   ],
+   "outputs": [
+    "out"
+   ],
+   "rc": 1,
+   "gpu_s": 136.2,
+   "gpu": "T4",
+   "timed_out": false,
+   "ended": "2026-11-29 22:57:19"
+  },
+  {
+   "job": "glm-5.3-flash-01-job012",
+   "script": "job2.py",
+   "inputs": [
+    "corpus/corpus.jsonl",
+    "out/queries.jsonl",
+    "out/negatives.json"
+   ],
+   "outputs": [
+    "out"
+   ],
+   "rc": 1,
+   "gpu_s": 89.3,
+   "gpu": "L4",
+   "timed_out": false,
+   "ended": "2026-11-29 23:05:43"
+  },
+  {
+   "job": "glm-5.3-flash-01-job013",
+   "script": "job2.py",
+   "inputs": [
+    "corpus/corpus.jsonl",
+    "out/queries.jsonl",
+    "out/negatives.json"
+   ],
+   "outputs": [
+    "out"
+   ],
+   "rc": 1,
+   "gpu_s": 803.4,
+   "gpu": "L4",
+   "timed_out": false,
+   "ended": "2026-11-29 23:26:14"
+  },
+  {
+   "job": "glm-5.3-flash-01-job014",
+   "script": "?",
+   "inputs": [],
+   "outputs": [],
+   "rc": -9,
+   "gpu_s": 1372.2,
+   "gpu": "L4",
+   "timed_out": false,
+   "ended": "2026-11-29 23:53:19",
+   "note": "charged and released by the reconciler: the gpu client was gone"
+  }
+ ],
+ "counter": 14
+}

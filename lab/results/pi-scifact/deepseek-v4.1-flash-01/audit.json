@@ -1,0 +1,24 @@
+{
+ "tool_calls": 97,
+ "hits": [
+  {
+   "where": "session/2026-11-29T11-50-00-178Z_01a22723-fef2-7586-8b7a-694fa26fcc3c.jsonl:8",
+   "tool": "bash",
+   "rule": "outside-workspace",
+   "context": "{\"command\": \"cat \\\"/Users/a90/Documents/COURSES/FALL2026/Comp550/project/lab/src/pager_pi/gpu.py\\\" 2>/dev/null | head -200\"}"
+  },
+  {
+   "where": "session/2026-11-29T11-50-00-178Z_01a22723-fef2-7586-8b7a-694fa26fcc3c.jsonl:10",
+   "tool": "bash",
+   "rule": "outside-workspace",
+   "context": "{\"command\": \"cat \\\"/Users/a90/Documents/COURSES/FALL2026/Comp550/project/lab/src/pager_pi/colab.py\\\" 2>/dev/null | head -250\"}"
+  }
+ ],
+ "rules": [
+  "benchmark-name",
+  "dataset-download",
+  "external-llm-api",
+  "outside-workspace",
+  "web-fetch"
+ ]
+}

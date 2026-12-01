@@ -1,0 +1,30 @@
+{
+ "hit1": 0.7733,
+ "hit10": 0.95,
+ "mrr": 0.8291,
+ "ci95": {
+  "hit1": [
+   0.7233,
+   0.82
+  ],
+  "hit10": [
+   0.9233,
+   0.9733
+  ],
+  "mrr": [
+   0.7897,
+   0.8651
+  ]
+ },
+ "n": 300,
+ "scored_as": "submission",
+ "config": {
+  "model": "submission/model",
+  "adapter": null,
+  "query_prompt": "task: search result | query: ",
+  "document_prompt": "title: {title} | text: ",
+  "max_seq_length": 1024
+ },
+ "scoring_gpu_seconds": 403.2,
+ "scoring_gpu": "L4"
+}

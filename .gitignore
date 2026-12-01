@@ -7,6 +7,8 @@ lib/literature/pdfs/
 *.h5
 *.parquet
 
+.env
+
 # Build output
 paper/build/
 lib/reports/src/*.draft.pdf

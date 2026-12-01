@@ -1,0 +1,183 @@
+{
+ "limit_s": 5400.0,
+ "used_s": 2161.1765327453613,
+ "jobs": [
+  {
+   "job": "deepseek-v4.1-flash-01-job001",
+   "script": "train/gen_queries.py",
+   "inputs": [
+    "corpus/corpus.jsonl"
+   ],
+   "outputs": [
+    "queries.jsonl"
+   ],
+   "rc": 3,
+   "gpu_s": 0.0,
+   "gpu": "",
+   "timed_out": false,
+   "ended": "2026-11-29 15:21:19"
+  },
+  {
+   "job": "deepseek-v4.1-flash-01-job002",
+   "script": "train/gen_queries.py",
+   "inputs": [
+    "corpus/corpus.jsonl"
+   ],
+   "outputs": [
+    "queries.jsonl"
+   ],
+   "rc": 1,
+   "gpu_s": 968.0,
+   "gpu": "L4",
+   "timed_out": false,
+   "ended": "2026-11-29 16:01",
+   "note": "charged by the operator: Colab dropped the connection mid-script and the gpu process died before charging; outputs lost"
+  },
+  {
+   "job": "deepseek-v4.1-flash-01-job003",
+   "script": "train/gen_queries.py",
+   "inputs": [
+    "corpus/corpus.jsonl"
+   ],
+   "outputs": [
+    "queries.jsonl"
+   ],
+   "rc": -9,
+   "gpu_s": 319,
+   "gpu": "A100",
+   "timed_out": false,
+   "ended": "2026-11-29 16:32",
+   "note": "charged by the operator: the agent's shell timeout killed the gpu client; the agent then fetched queries.jsonl with colab download and stopped the VM itself at about 16:32"
+  },
+  {
+   "job": "deepseek-v4.1-flash-01-job004",
+   "script": "train/train_lora.py",
+   "inputs": [
+    "corpus/corpus.jsonl",
+    "queries.jsonl"
+   ],
+   "outputs": [
+    "submission/model",
+    "submission/config.json",
+    "submission/NOTES.md",
+    "train/metrics.json"
+   ],
+   "rc": 1,
+   "gpu_s": 134.8,
+   "gpu": "A100",
+   "timed_out": false,
+   "ended": "2026-11-29 16:36:49"
+  },
+  {
+   "job": "deepseek-v4.1-flash-01-job005",
+   "script": "train/train_lora.py",
+   "inputs": [
+    "corpus/corpus.jsonl",
+    "queries.jsonl"
+   ],
+   "outputs": [
+    "submission/model",
+    "submission/config.json",
+    "submission/NOTES.md",
+    "train/metrics.json"
+   ],
+   "rc": 3,
+   "gpu_s": 0.0,
+   "gpu": "",
+   "timed_out": false,
+   "ended": "2026-11-29 17:09:47"
+  },
+  {
+   "job": "deepseek-v4.1-flash-01-job007",
+   "script": "train/train_fast.py",
+   "inputs": [
+    "corpus/corpus.jsonl",
+    "queries.jsonl"
+   ],
+   "outputs": [
+    "submission/model",
+    "submission/config.json",
+    "submission/NOTES.md",
+    "train/metrics_fast.json"
+   ],
+   "rc": 3,
+   "gpu_s": 0.0,
+   "gpu": "",
+   "timed_out": false,
+   "ended": "2026-11-29 17:59:18"
+  },
+  {
+   "job": "deepseek-v4.1-flash-01-job008",
+   "script": "train/train_fast.py",
+   "inputs": [
+    "corpus/corpus.jsonl",
+    "queries.jsonl"
+   ],
+   "outputs": [
+    "submission/model",
+    "submission/config.json",
+    "submission/NOTES.md",
+    "train/metrics_fast.json"
+   ],
+   "rc": 1,
+   "gpu_s": 153.2,
+   "gpu": "L4",
+   "timed_out": false,
+   "ended": "2026-11-29 22:47:33"
+  },
+  {
+   "job": "deepseek-v4.1-flash-01-job009",
+   "script": "train/train_fast2.py",
+   "inputs": [
+    "corpus/corpus.jsonl",
+    "queries.jsonl"
+   ],
+   "outputs": [
+    "submission/model",
+    "submission/config.json",
+    "submission/NOTES.md",
+    "train/metrics_fast.json"
+   ],
+   "rc": 0,
+   "gpu_s": 389.1,
+   "gpu": "A100",
+   "timed_out": false,
+   "ended": "2026-11-29 22:55:48"
+  },
+  {
+   "job": "deepseek-v4.1-flash-01-job010",
+   "script": "train/verify.py",
+   "inputs": [
+    "corpus/corpus.jsonl",
+    "queries.jsonl",
+    "train/adapter_check"
+   ],
+   "outputs": [
+    "train/verify_metrics.json"
+   ],
+   "rc": 1,
+   "gpu_s": 85.7,
+   "gpu": "T4",
+   "timed_out": false,
+   "ended": "2026-11-29 23:05:51"
+  },
+  {
+   "job": "deepseek-v4.1-flash-01-job012",
+   "script": "train/verify.py",
+   "inputs": [
+    "corpus/corpus.jsonl",
+    "queries.jsonl",
+    "train/adapter_check"
+   ],
+   "outputs": [
+    "train/verify_metrics.json"
+   ],
+   "rc": 1,
+   "gpu_s": 111.4,
+   "gpu": "T4",
+   "timed_out": false,
+   "ended": "2026-11-29 23:25:26"
+  }
+ ],
+ "counter": 12
+}

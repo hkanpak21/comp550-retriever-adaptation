@@ -1,0 +1,22 @@
+{
+ "name": "minimax-m3.1-flash-01",
+ "model": "minimax/minimax-m3.1-flash",
+ "thinking": "medium",
+ "gpu_hours": 1.5,
+ "wall_hours": 3.0,
+ "started": "2026-11-29 14:49:59",
+ "pi_version": "0.85.1",
+ "resumes": [
+  {
+   "at": "2026-11-29 22:38:50",
+   "after": "agent stopped",
+   "message": "The connection to the model provider failed for a minute and has been restored. Your workspace, files and GPU budget are as you left them. Continue the task from where you stopped."
+  }
+ ],
+ "ended": "2026-11-29 23:49:51",
+ "wall_s": 32393,
+ "alloc_wait_s": 27868,
+ "effective_s": 4524,
+ "reason": "agent stopped",
+ "note_effective": "recomputed after the watchdog open-wait fix"
+}

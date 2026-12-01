@@ -1,0 +1,39 @@
+{
+ "name": "minimax-m3.1-flash-01",
+ "model": "minimax/minimax-m3.1-flash",
+ "reason": "agent stopped",
+ "wall_s": 32393,
+ "heldout": {
+  "hit1": 0.7733,
+  "hit10": 0.95,
+  "mrr": 0.8291,
+  "ci95": {
+   "hit1": [
+    0.7233,
+    0.82
+   ],
+   "hit10": [
+    0.9233,
+    0.9733
+   ],
+   "mrr": [
+    0.7897,
+    0.8651
+   ]
+  },
+  "n": 300,
+  "scored_as": "submission"
+ },
+ "gpu_hours": 1.008,
+ "gpu_jobs": 9,
+ "usage": {
+  "turns": 51,
+  "tool_calls": 51,
+  "input": 48583,
+  "output": 14262,
+  "cache_read": 878080,
+  "cost": 0.0158,
+  "errors": 4
+ },
+ "audit_hits": 5
+}

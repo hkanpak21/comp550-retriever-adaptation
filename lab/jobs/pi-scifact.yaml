@@ -1,0 +1,18 @@
+# Open setting (Pi), first results for the progress presentation.
+# Collection: BEIR SciFact corpus, 5,183 abstracts, ids made opaque and order shuffled
+# by pi-scifact-prepare.py. The agent sees the corpus only. Held-out: the 300 BEIR
+# test queries with their 339 relevant pairs, scored once per run after it stops.
+topic: pi-scifact
+agent: pi 0.85.1, tools read, bash, edit, write; no context files, skills or extensions
+provider: openrouter
+thinking: medium
+gpu: Colab A100 40 GB first; fallbacks G4, L4 and finally T4 added mid-run on 2026-11-29 because Colab refused A100, G4 and L4 (Service Unavailable) for hours; each job log records its GPU. Allocation wait not charged, and excluded from the wall-clock limit by pager_pi.watchdog
+budget:
+  gpu_hours: 1.5
+  wall_hours: 3.0
+runs:
+  - {name: deepseek-v4.1-flash-01, model: deepseek/deepseek-v4.1-flash}
+  - {name: glm-5.3-flash-01, model: z-ai/glm-5.3-flash}
+  - {name: minimax-m3.1-flash-01, model: minimax/minimax-m3.1-flash}
+baselines: [bm25, frozen]
+scoring: lab/src/pager_pi/score.py, Hit@1, Hit@10, MRR@100, 95% bootstrap over queries

@@ -1,0 +1,30 @@
+{
+ "hit1": 0.3056,
+ "hit10": 0.5833,
+ "mrr": 0.3986,
+ "ci95": {
+  "hit1": [
+   0.2716,
+   0.3395
+  ],
+  "hit10": [
+   0.5463,
+   0.6219
+  ],
+  "mrr": [
+   0.3665,
+   0.4313
+  ]
+ },
+ "n": 648,
+ "scored_as": "frozen",
+ "config": {
+  "model": "google/embeddinggemma-2",
+  "adapter": null,
+  "query_prompt": "task: search result | query: ",
+  "document_prompt": "title: {title} | text: ",
+  "max_seq_length": 1024
+ },
+ "scoring_gpu_seconds": 498.0,
+ "scoring_gpu": "L4"
+}

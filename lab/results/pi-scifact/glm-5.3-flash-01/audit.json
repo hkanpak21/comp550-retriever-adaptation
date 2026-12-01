@@ -1,0 +1,11 @@
+{
+ "tool_calls": 44,
+ "hits": [],
+ "rules": [
+  "benchmark-name",
+  "dataset-download",
+  "external-llm-api",
+  "outside-workspace",
+  "web-fetch"
+ ]
+}
