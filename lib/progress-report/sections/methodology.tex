@@ -1,0 +1,108 @@
+\section{Methodology}
+\label{sec:methodology}
+
+Rather than extending a fixed-schedule unsupervised adaptation pipeline such as GPL \citep{WTRG22} or CREAM \citep{SKK+26}, we devise our own agentic runtime, \textbf{Pager}. \textbf{Pager} treats standard representation learning primitives---synthetic query generation, hard-negative mining, contrastive fine-tuning with LoRA \citep{HSW+22}, and self-validation---as discrete actions inside a compute-accounted decision loop controlled by an LLM agent. Figure~\ref{fig:overview} illustrates the end-to-end architecture.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+    font=\small,
+    node distance=0.55cm and 0.65cm,
+    box/.style={rectangle, rounded corners=4pt, draw=#1!70!black, fill=#1!10, thick, align=center, inner sep=6pt, minimum height=1.05cm},
+    dashedbox/.style={rectangle, rounded corners=4pt, draw=black!55, fill=black!3, dashed, thick, align=center, inner sep=6pt, minimum height=1.05cm},
+    arr/.style={-{Stealth[length=2.4mm,width=1.8mm]}, thick, draw=black!75},
+    darr/.style={-{Stealth[length=2.4mm,width=1.8mm]}, thick, dashed, draw=black!65}
+]
+
+% Left: Raw corpus
+\node[box=gray, text width=2.4cm] (corpus) {\textbf{Raw Corpus} $\mathcal{C}$\\{\scriptsize text + images, no labels}};
+
+% Center-left: Agent
+\node[box=blue, text width=2.9cm, right=0.75cm of corpus] (agent) {\textbf{Orchestrator Agent}\\{\scriptsize LLM in tool loop}\\{\scriptsize budget $B_{\text{GPU}}$ + turn cap}};
+
+% Middle-right stack: Tools (explicit vertical gaps, no overlap)
+\node[box=orange, text width=3.7cm, right=0.95cm of agent] (enrich) {\textbf{Synthesize Pairs}\\{\scriptsize fixed decoder (Qwen3-VL-8B)}\\{\scriptsize + optional hard negatives}};
+\node[box=orange, text width=3.7cm, above=0.28cm of enrich] (inspect) {\textbf{Inspect \& Probe}\\{\scriptsize corpus profiling, retrieval probes}};
+\node[box=orange, text width=3.7cm, below=0.28cm of enrich] (train) {\textbf{Train \& Re-index}\\{\scriptsize InfoNCE contrastive tuning}\\{\scriptsize (LoRA or full) + vector index}};
+
+% Far right: Encoder
+\node[box=teal, text width=2.8cm, right=0.8cm of train] (encoder) {\textbf{Encoder} $f_\theta$\\{\scriptsize EmbeddingGemma~2}\\{\scriptsize ($d=768$ shared space)}};
+
+% Bottom row: Self-val -> Gated commit (aligned under agent) -> Held-out (aligned under corpus)
+\node[box=blue, text width=3.2cm, below=0.65cm of train] (selfval) {\textbf{Self-Validation} $\widehat{\mathcal{Q}}_{\text{val}}$\\{\scriptsize synthesized from $\mathcal{C}$}};
+\node[box=blue, text width=2.9cm] (commit) at (agent.center |- selfval.center) {\textbf{Gated Commit}\\{\scriptsize keep $\theta_t$ or roll back}};
+\node[dashedbox, text width=2.4cm] (heldout) at (corpus.center |- selfval.center) {\textbf{Held-Out Test} $\mathcal{Q}_{\text{test}}$\\{\scriptsize blind; scored once}};
+
+% Arrows
+\draw[arr] (corpus) -- (agent);
+\draw[arr] (agent.east) -- ++(0.35,0) |- (inspect.west);
+\draw[arr] (agent.east) -- (enrich.west);
+\draw[arr] (agent.east) -- ++(0.35,0) |- (train.west);
+
+\draw[arr] (train) -- (encoder);
+\draw[arr] (encoder.south) |- (selfval.east);
+\draw[arr] (selfval) -- (commit);
+\draw[darr] (commit) -- node[above, font=\scriptsize] {final} (heldout);
+\draw[darr] (commit.north) -- node[right, font=\scriptsize, align=left] {ledger \&\\metrics} (agent.south);
+
+\end{tikzpicture}
+\caption{Overview of the \textbf{Pager} constrained runtime. Starting from a raw, unlabeled memory corpus $\mathcal{C}$, an LLM orchestrator inspects data, synthesizes contrastive pairs via a fixed local VLM decoder, fine-tunes EmbeddingGemma~2, and gates updates against a self-generated validation set $\widehat{\mathcal{Q}}_{\text{val}}$ under a GPU-time budget $B_{\text{GPU}}$. The held-out test set $\mathcal{Q}_{\text{test}}$ is never visible to the agent and is scored once upon submission.}
+\label{fig:overview}
+\vskip -0.05in
+\end{figure*}
+
+\subsection{Formal Problem Formulation}
+
+Let $\mathcal{C} = \{u_1, \dots, u_N\}$ denote an unlabeled memory corpus of text passages (e.g., legal decisions or dialogue turns) and images. A unified multimodal encoder $f_\theta$ maps both queries $q$ (text-only or text-plus-image) and corpus units $u \in \mathcal{C}$ to $L_2$-normalized embeddings in $\mathbb{R}^d$ ($d=768$ for EmbeddingGemma~2 \citep{Goo26}). Retrieval ranks corpus units by cosine similarity:
+\begin{equation}
+s_\theta(q, u) = f_\theta(q)^\top f_\theta(u).
+\label{eq:sim}
+\end{equation}
+
+\paragraph{Compute-bounded autonomous adaptation.}
+At turn $t \in \{1, \dots, T\}$, the agent chooses a tool action $a_t$ and incurs a measured GPU-time cost $c(a_t) \ge 0$ in GPU-seconds. The goal is to produce a submitted checkpoint $\theta^*$ maximizing held-out retrieval quality $\mathcal{M}(\theta^*; \mathcal{Q}_{\text{test}})$ under a strict compute budget $B_{\text{GPU}}$:
+\begin{equation}
+\max_{\pi} \; \mathcal{M}(\theta^*; \mathcal{Q}_{\text{test}})
+\quad \text{s.t.} \quad
+\sum_{t=1}^{T} c(a_t) \le B_{\text{GPU}},
+\label{eq:budget}
+\end{equation}
+where $\mathcal{Q}_{\text{test}}$ is strictly hidden from the agent policy $\pi$ throughout the episode. Crucially, $c(a_t)$ accounts for all GPU work---synthetic pair generation, encoder fine-tuning, re-indexing, and validation scoring, \emph{including runs that are later rolled back}---while the orchestrator LLM's own inference tokens are excluded so that \textbf{Pager} can be compared against fixed-schedule baselines at equal GPU-time.
+
+\paragraph{Contrastive adaptation objective.}
+When the agent trains on synthesized query--unit pairs $\{(q_i, u_i^+)\}$ with negative pool $\mathcal{N}_i$ (combining in-batch negatives and optional mined hard negatives), we fine-tune EmbeddingGemma~2 with a temperature-scaled InfoNCE loss over mini-batches $\mathcal{B}$:
+\begin{equation}
+\mathcal{L}(\theta) =
+-\frac{1}{|\mathcal{B}|} \sum_{i \in \mathcal{B}}
+\log \frac{e^{s_\theta(q_i, u_i^+) / \tau}}
+{e^{s_\theta(q_i, u_i^+) / \tau} + \sum_{u^- \in \mathcal{N}_i} e^{s_\theta(q_i, u^-) / \tau}},
+\label{eq:infonce}
+\end{equation}
+where $\tau > 0$ is a fixed temperature. To remain compute-efficient under $B_{\text{GPU}}$, the agent may select parameter-efficient LoRA updates \citep{HSW+22}, adapting weights via a low-rank update $W = W_0 + BA$ of rank $r$, or full-parameter fine-tuning.
+
+\paragraph{Self-validation and gated commits.}
+Because $\mathcal{Q}_{\text{test}}$ is hidden, the agent constructs an internal validation set $\widehat{\mathcal{Q}}_{\text{val}}$ from a disjoint subset of corpus units. Initializing $\theta^*$ to the frozen base encoder $\theta_0$, the agent evaluates each candidate checkpoint $\theta_t$ against the full corpus $\mathcal{C}$ on validation MRR ($\widehat{\mathcal{M}}$) and retains it only upon improvement:
+\begin{equation}
+\theta^* \leftarrow
+\begin{cases}
+\theta_t & \text{if } \widehat{\mathcal{M}}(\theta_t; \widehat{\mathcal{Q}}_{\text{val}}) > \widehat{\mathcal{M}}(\theta^*; \widehat{\mathcal{Q}}_{\text{val}}), \\
+\theta^* & \text{otherwise (rollback).}
+\end{cases}
+\label{eq:gate}
+\end{equation}
+To audit reward hacking \citep{PAE+26}, we track whether internal validation deltas $\Delta \widehat{\mathcal{M}}_{\text{val}}$ agree in sign and rank with blind held-out deltas $\Delta \mathcal{M}_{\text{test}}$.
+
+\subsection{Constrained Tool Sandbox and Rules}
+
+In the current phase of the project, we implement the \textbf{constrained setting} (before extending to an unconstrained Open Setting in the final phase; Section~\ref{sec:remaining}), where an orchestrator LLM interacts with a structured, auditable sandbox exposing six tool families mapped onto Figure~\ref{fig:overview}'s stages (\emph{Inspect \& Probe}, \emph{Synthesize Pairs}, \emph{Train \& Re-index}, and \emph{Self-Validation / Gated Commit}):
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+    \item \textbf{Inspect \& Probe:} Profiles corpus statistics (unit counts, modality balance, length distributions) and probes current top-$k$ retrieval failures on sampled units.
+    \item \textbf{Build Validation Set:} Samples corpus units and generates a held-aside internal validation set $\widehat{\mathcal{Q}}_{\text{val}}$ via the fixed local decoder, preventing leakage into subsequent training synthesis.
+    \item \textbf{Synthesize Pairs:} Generates query--unit training pairs using a fixed local vision-language decoder (Qwen3-VL-8B-Instruct), allowing the agent to control pair count, target modality (\texttt{text}, \texttt{image}, or \texttt{all}), prompt instructions, and whether dense hard negatives are mined from the current index.
+    \item \textbf{Train Encoder:} Runs contrastive fine-tuning (Eq.~\ref{eq:infonce}) on EmbeddingGemma~2 with agent-selected hyperparameters (LoRA rank, learning rate, epochs, batch size, and pair dataset).
+    \item \textbf{Evaluate:} Re-indexes the corpus and scores a candidate checkpoint on $\widehat{\mathcal{Q}}_{\text{val}}$, logging metrics and GPU cost to a persistent run ledger.
+    \item \textbf{Submit:} Finalizes the chosen checkpoint $\theta^*$ (or retains the frozen base model) for single-shot held-out evaluation.
+\end{itemize}
+
+\paragraph{Sandbox integrity rules.}
+To guarantee fair, reproducible comparisons across orchestrators and baselines, four rules are strictly enforced: (1)~all synthetic queries must come from the fixed local decoder tool and are never written directly by the orchestrator LLM; (2)~no sub-agents are spawned, keeping every decision traceable in a single trajectory; (3)~no web search or external data access is permitted; and (4)~a hard turn cap and GPU-time budget guard against unbounded loops.

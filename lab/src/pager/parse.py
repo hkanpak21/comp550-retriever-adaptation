@@ -22,7 +22,7 @@ ENTRIES = [
     "Action Input",
 ]
 
-_THINK = re.compile(r"<think>(.*?)</think>", re.S)
+_THINK = re.compile(r"<(think|thought)>(.*?)</\1>", re.S)
 
 
 class FormatError(Exception):
@@ -30,13 +30,14 @@ class FormatError(Exception):
 
 
 def split_think(text: str) -> Tuple[str, str]:
-    reasoning = "\n".join(m.strip() for m in _THINK.findall(text))
+    reasoning = "\n".join(m[1].strip() for m in _THINK.findall(text))
     text = _THINK.sub("", text)
-    # A response cut off inside an unclosed think block has no answer in it.
-    if "<think>" in text:
-        head, _, tail = text.partition("<think>")
-        reasoning = (reasoning + "\n" + tail).strip()
-        text = head
+    # A response cut off inside an unclosed think/thought block has no answer in it.
+    for tag in ("<think>", "<thought>"):
+        if tag in text:
+            head, _, tail = text.partition(tag)
+            reasoning = (reasoning + "\n" + tail).strip()
+            text = head
     return text.strip(), reasoning
 
 

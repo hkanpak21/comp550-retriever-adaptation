@@ -2,7 +2,11 @@
 
 import unittest
 import numpy as np
-from lab.src.eval.retrieval import compute_cosine_similarity_matrix, evaluate_retrieval
+
+try:
+    from eval.retrieval import compute_cosine_similarity_matrix, evaluate_retrieval
+except ImportError:
+    from lab.src.eval.retrieval import compute_cosine_similarity_matrix, evaluate_retrieval
 
 
 class TestRetrievalMetrics(unittest.TestCase):

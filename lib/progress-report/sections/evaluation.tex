@@ -1,0 +1,31 @@
+\section{Experimental Evaluation}
+\label{sec:evaluation}
+
+\subsection{Benchmark Tracks and Datasets}
+
+We evaluate \textbf{Pager} across two complementary tracks designed to test domain shift in specialized text and cross-modal alignment in multimodal conversational memory:
+
+\paragraph{Track 1: Specialized Legal Text (\emph{Yarg\i tay}).}
+The corpus consists of 100,000 Turkish Supreme Court (\emph{Yarg\i tay}) decisions containing dense legal terminology, long multi-page rulings, and fine-grained factual distinctions across judicial chambers. Evaluation uses a development split of 196 query--decision pairs and a blind held-out test set of 197 pairs. The agent receives only the raw unlabeled corpus of court rulings.
+
+\paragraph{Track 2: Multimodal Conversational Memory (Mem-Gallery).}
+Built from Mem-Gallery \citep{BWN+26}, the memory corpus contains 4,965 units spanning 20 multi-session scenarios: 3,962 dialogue text turns and 1,003 grounded images. We evaluate on the single-target held-out benchmark (\texttt{heldout\_single.jsonl}, $n = 579$ queries), which decomposes along two axes:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+    \item \textbf{Target modality:} 378 queries target a stored dialogue text unit (\emph{Text}) and 201 queries target a stored visual memory (\emph{Image}).
+    \item \textbf{Query modality:} 512 queries are text-only (347 text-target, 165 image-target), while 67 queries are \emph{multimodal queries} (\emph{MMQuery}) that pair a text question with a query image (\texttt{query\_image}) to retrieve either a related dialogue turn (31 queries) or a matching visual memory (36 queries).
+\end{itemize}
+Our encoding and evaluation pipeline natively handles both text-only and multimodal (\texttt{query\_image}) queries by passing interleaved text--image inputs directly through EmbeddingGemma~2 in a single forward pass into the shared 768-dimensional space.
+
+\subsection{Baselines and Evaluation Protocol}
+
+We compare \textbf{Pager} against five baselines spanning zero-shot, lexical, fixed-schedule adaptation, and modality-routed retrieval:
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+    \item \textbf{Frozen EmbeddingGemma~2} \citep{Goo26}: Out-of-the-box unified multimodal encoder with zero adaptation cost.
+    \item \textbf{Lexical BM25} \citep{RZ09}: Classical Okapi BM25 ($k_1 = 1.5$, $b = 0.75$) over text units. Note that BM25 is strictly text-only: it cannot index raw images and is \emph{unusable for multimodal queries} carrying a \texttt{query\_image}.
+    \item \textbf{Fixed-schedule GPL \& CREAM} \citep{WTRG22,SKK+26}: Static unsupervised adaptation pipelines run at the exact same GPU-time budget $B_{\text{GPU}}$ as \textbf{Pager}.
+    \item \textbf{V-Mem} \citep{KJL+26}: Modality-routed retrieval baseline without encoder fine-tuning on Track~2.
+    \item \textbf{Hybrid BM25 + Dense RRF}: Reciprocal rank fusion combining lexical and dense rankings.
+\end{enumerate}
+
+\paragraph{Metrics.}
+We report \textbf{Mean Reciprocal Rank (MRR)} and \textbf{Hit@1} (alongside Hit@10 where informative) on the blind held-out sets. On Track~2, we report overall scores as well as slices by target modality (\emph{Text}, \emph{Image}) and query modality (\emph{MMQuery}) to diagnose cross-modal failure modes. Across all runs, we log cumulative GPU-time and check agreement between internal self-validation changes and held-out test changes.

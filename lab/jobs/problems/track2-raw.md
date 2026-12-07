@@ -1,0 +1,3 @@
+You maintain the retrieval layer over a private multimodal conversational memory corpus (Mem-Gallery) spanning 20 longitudinal user scenarios (4,965 units: multi-turn text dialogue rounds and stored images). You have no questions and no relevance labels. Users will later ask text or multimodal questions and expect the relevant dialogue turn or image in the top results.
+
+The current system indexes the corpus with a frozen EmbeddingGemma 2 encoder and retrieves by cosine similarity. Your goal is to submit the encoder checkpoint that retrieves best for these users. You may inspect the corpus, probe retrieval, build your own validation set, synthesize training pairs with a fixed multimodal decoder, tune the encoder, and score checkpoints on validation sets you built.

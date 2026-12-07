@@ -1,0 +1,21 @@
+# PoC run config for Track 2 (Mem-Gallery) using nvidia/nemotron-3-ultra-550b-a55b:free via OpenRouter.
+topic: track2-memgallery-nemotron-ultra-poc
+tools: pager.sandbox_tools:track2_registry
+data_dir: ../data/mem_gallery
+problem: {file: problems/track2-raw.md}
+loop:
+  gpu_hours: 1.0
+  max_turns: 15
+  show_turn_cap: true
+  steps_in_context: 3
+  observation_steps_in_context: 3
+  max_observation_chars: 5000
+  max_arg_chars: 500
+  seed: 0
+llm:
+  kind: openai
+  model: nvidia/nemotron-3-ultra-550b-a55b:free
+  base_url: https://openrouter.ai/api/v1
+  api_key_env: OPENROUTER_API_KEY
+  temperature: 0.6
+  max_tokens: 4096

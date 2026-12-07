@@ -1,0 +1,21 @@
+# Run config for Track 2 (Mem-Gallery) using qwen/qwen4-35b-a3b via OpenRouter.
+topic: track2-memgallery-qwen4-35b
+tools: pager.sandbox_tools:track2_registry
+data_dir: ../data/mem_gallery
+problem: {file: problems/track2-raw.md}
+loop:
+  gpu_hours: 1.0
+  max_turns: 15
+  show_turn_cap: true
+  steps_in_context: 3
+  observation_steps_in_context: 3
+  max_observation_chars: 5000
+  max_arg_chars: 500
+  seed: 0
+llm:
+  kind: openai
+  model: qwen/qwen4-35b-a3b
+  base_url: https://openrouter.ai/api/v1
+  api_key_env: OPENROUTER_API_KEY
+  temperature: 0.6
+  max_tokens: 4096

@@ -1,0 +1,58 @@
+% Progress Report, COMP550 Fall 2026. Built from comp550.sty (ICML 2021 style).
+% Target length: 6 pages, bibliography excluded.
+\documentclass{article}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{xspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,shapes.geometric}
+
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+\usepackage[accepted]{comp550}
+
+\icmltitlerunning{Pager: Agents Organizing Their Own Memory --- Progress Report}
+
+\begin{document}
+
+\twocolumn[
+\icmltitle{Pager: Agents Organizing Their Own Memory}
+
+\begin{icmlauthorlist}
+\icmlauthor{Serkan Hamdi G\"{u}\u{g}\"{u}l}{ku}
+\icmlauthor{Halil \.{I}brahim Kanpak}{ku}
+\end{icmlauthorlist}
+
+\icmlaffiliation{ku}{Department of Computer Engineering, Ko\c{c} University, Istanbul, Turkey}
+
+\icmlcorrespondingauthor{Serkan Hamdi G\"{u}\u{g}\"{u}l}{sgugul26@ku.edu.tr}
+\icmlcorrespondingauthor{Halil \.{I}brahim Kanpak}{hkanpak23@ku.edu.tr}
+
+\vskip 0.25in
+]
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+Long-horizon LLM agents treat external vector stores as their storage layer, yet search them through static, pre-trained embedding models that degrade sharply under domain shift and cross-modal gaps. We present \textbf{Pager}, an autonomous retriever adaptation runtime in which an LLM agent inspects a raw, unlabeled memory corpus, diagnoses retrieval bottlenecks, and adapts its own multimodal embedding model (EmbeddingGemma~2) under a strict GPU-time budget. Operating inside a controlled tool sandbox without access to test queries, the agent constructs an internal self-validation set, synthesizes contrastive training pairs through a fixed local vision-language decoder, fine-tunes the encoder via contrastive learning, and gates every checkpoint commit against internal validation gains. We evaluate \textbf{Pager} across two complementary benchmarks: specialized Turkish legal rulings (Track~1) and multimodal long-term conversational memory (Track~2, Mem-Gallery). Preliminary results on Mem-Gallery demonstrate that out-of-the-box EmbeddingGemma~2 barely matches lexical BM25 on overall MRR (0.3234 vs.\ 0.3229) while trailing BM25 on text targets, whereas autonomous \textbf{Pager} runs surpass both baselines---improving overall MRR to 0.3676 (with Gemma-4-26B-A4B) and achieving a four-fold gain on multimodal-query retrieval MRR from 0.0575 to 0.2276 (with Qwen4-35B-A3B)---while surfacing a persistent text-to-image target gap that guides our remaining work.
+\end{abstract}
+
+\input{sections/intro}
+\input{sections/related-work}
+\input{sections/methodology}
+\input{sections/evaluation}
+\input{sections/preliminary-results}
+\input{sections/remaining-work}
+
+\bibliography{refs}
+\bibliographystyle{comp550}
+
+\end{document}

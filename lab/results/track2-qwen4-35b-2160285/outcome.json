@@ -1,0 +1,11 @@
+{
+  "submitted": "ckpt-001",
+  "reason": "submitted",
+  "turns": 10,
+  "gpu_seconds": 7127.2,
+  "format_errors": 1,
+  "prompt_tokens": 54222,
+  "completion_tokens": 21279,
+  "wall_seconds": 7298.8,
+  "submit_note": "Only measured structural deficit was image/multimodal retrieval (image Hit@1 5.33%, multimodal 3.33% vs text 72.57%); ckpt-001 is a low-capacity LoRA fine-tuned on 3,000 clean image-target pairs with hard negatives mined from base against that exact failure mode, with a stable loss curve (1.219 -> 0.095)."
+}

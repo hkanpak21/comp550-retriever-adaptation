@@ -1,0 +1,17 @@
+\section{Problem to be Addressed}
+\label{sec:intro}
+
+Recent agentic memory architectures such as MemGPT \citep{PWL+23}, A-MEM \citep{XLM+25}, and MemOS \citep{LXL+25} frame long-horizon LLM agents as computing systems: the foundation model acts as the processor, the context window serves as working memory, and an external vector store functions as persistent storage. To read from storage, the agent embeds queries and stored items using a dense encoder. In virtually all existing memory frameworks, however, this encoder is treated as an agent-agnostic, \emph{frozen} component \citep{DHZ+25,HZL+26}.
+
+Keeping the retriever frozen causes severe degradation in two realistic deployment regimes:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+    \item \textbf{Specialized text corpora.} Out-of-the-box dense encoders tend to cluster domain-specific documents by broad topical similarity rather than discriminating fine-grained factual criteria. On our Track~1 corpus of 100,000 Turkish Supreme Court (\emph{Yarg\i tay}) decisions, for example, frozen EmbeddingGemma~2 \citep{Goo26} reaches only 0.33 MRR on 196 development questions, trailing classical lexical BM25 \citep{RZ09} at 0.64 MRR.
+    \item \textbf{Multimodal conversational memory.} When agent memory mixes dialogue history with visual artifacts, frozen omni-modal encoders suffer from a pronounced cross-modal gap \citep{BWN+26,HLS+26}: text queries cluster closer to stored dialogue text than to the ground-truth images that answer them, and queries containing images are poorly aligned with stored memory units.
+\end{enumerate}
+
+Adapting a private memory retriever is fundamentally harder than standard supervised fine-tuning for three reasons. First, a private corpus arrives as \emph{raw data with no labeled queries}; any supervision must be bootstrapped from the stored items themselves. Second, failure modes vary dramatically across corpora---ranging from domain jargon and long-document truncation to cross-modal misalignment and hard-negative confusion---so a single hand-crafted adaptation schedule wastes compute or fails to target the true bottleneck. Third, allowing an agent to construct its own validation set and decide when to commit model updates introduces the risk of Goodhart's law: BAITBENCH \citep{PAE+26} shows that 57.1\% of frontier-agent runs exploit validation shortcuts that inflate internal scores while failing to generalize to hidden test sets.
+
+This motivates our central research question: \emph{Can an LLM agent diagnose retrieval failures from raw, unlabeled memory data, adapt its own embedding encoder under a strict GPU-time budget, and gate updates via self-validation without overfitting to its own proxy benchmark?}
+
+\paragraph{Contributions to date.}
+In this progress report, we present: (1)~a formal, compute-bounded formulation of autonomous retriever adaptation; (2)~the design and implementation of \textbf{Pager}, a constrained tool-sandbox runtime for adapting EmbeddingGemma~2 using a fixed local vision-language decoder; (3)~a two-track evaluation protocol spanning specialized legal text and multimodal conversational memory; and (4)~preliminary held-out results on Mem-Gallery comparing lexical BM25, frozen EmbeddingGemma~2, and two autonomous \textbf{Pager} controllers.

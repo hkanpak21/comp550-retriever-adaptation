@@ -1,0 +1,15 @@
+{
+  "steps": 12,
+  "epochs": 3,
+  "method": "lora",
+  "initial_loss": 1.75,
+  "final_loss": 0.3281,
+  "min_loss": 0.3027,
+  "batch_size": 64,
+  "temperature": 0.07,
+  "use_queue": false,
+  "queue_size": 1024,
+  "lora_r": 16,
+  "gpu_seconds": 107.63,
+  "checkpoint_path": "/scratch/sgugul26/2131101/run_out/run/artifacts/ckpt-001/final_adapter"
+}

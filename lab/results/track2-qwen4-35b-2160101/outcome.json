@@ -1,0 +1,11 @@
+{
+  "submitted": "base",
+  "reason": "submitted",
+  "turns": 15,
+  "gpu_seconds": 2145.2,
+  "format_errors": 2,
+  "prompt_tokens": 115364,
+  "completion_tokens": 36764,
+  "wall_seconds": 2432.5,
+  "submit_note": "On the held-out val-001 set the frozen base encoder beat both LoRA checkpoints on Hit@1 (56.00% vs 54.00% and 50.00%) and MRR (0.6034 vs 0.5958 and 0.5560); synthesized-query adaptation degraded ranking, so the unadapted encoder is the best available."
+}

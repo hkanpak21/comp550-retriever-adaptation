@@ -1,0 +1,116 @@
+{
+  "submitted": "ckpt-001",
+  "checkpoint_path": "/home/sgugul26/projects/pager/results/track2-nemotron-ultra-poc-2131101/artifacts/ckpt-001/final_adapter",
+  "heldout_file": "/home/sgugul26/projects/pager/lab/data/mem_gallery/heldout_single.jsonl",
+  "encode_seconds": 270.25,
+  "overall": {
+    "count": 579,
+    "mrr": 0.3295,
+    "hit@1": 0.2487,
+    "hit@5": 0.4301,
+    "hit@10": 0.4732,
+    "hit@20": 0.5199
+  },
+  "by_target_modality": {
+    "text": {
+      "count": 378,
+      "mrr": 0.5043,
+      "hit@1": 0.381,
+      "hit@5": 0.6587,
+      "hit@10": 0.7249,
+      "hit@20": 0.7937
+    },
+    "image": {
+      "count": 201,
+      "mrr": 0.0006,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "hit@20": 0.005
+    }
+  },
+  "by_query_modality": {
+    "text_only": {
+      "count": 512,
+      "mrr": 0.3652,
+      "hit@1": 0.2773,
+      "hit@5": 0.4766,
+      "hit@10": 0.5195,
+      "hit@20": 0.5684
+    },
+    "multimodal_query": {
+      "count": 67,
+      "mrr": 0.0565,
+      "hit@1": 0.0299,
+      "hit@5": 0.0746,
+      "hit@10": 0.1194,
+      "hit@20": 0.1493
+    }
+  },
+  "by_point": {
+    "VS": {
+      "count": 185,
+      "mrr": 0.0006,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "hit@20": 0.0054
+    },
+    "MR": {
+      "count": 99,
+      "mrr": 0.6799,
+      "hit@1": 0.5455,
+      "hit@5": 0.8485,
+      "hit@10": 0.899,
+      "hit@20": 0.9394
+    },
+    "CD": {
+      "count": 39,
+      "mrr": 0.4045,
+      "hit@1": 0.2821,
+      "hit@5": 0.5385,
+      "hit@10": 0.5897,
+      "hit@20": 0.641
+    },
+    "KR": {
+      "count": 24,
+      "mrr": 0.3971,
+      "hit@1": 0.25,
+      "hit@5": 0.5417,
+      "hit@10": 0.7083,
+      "hit@20": 0.8333
+    },
+    "TR": {
+      "count": 49,
+      "mrr": 0.3986,
+      "hit@1": 0.2857,
+      "hit@5": 0.5714,
+      "hit@10": 0.6327,
+      "hit@20": 0.7347
+    },
+    "VR": {
+      "count": 47,
+      "mrr": 0.1899,
+      "hit@1": 0.1489,
+      "hit@5": 0.234,
+      "hit@10": 0.2766,
+      "hit@20": 0.2979
+    },
+    "TTL": {
+      "count": 18,
+      "mrr": 0.1026,
+      "hit@1": 0.0556,
+      "hit@5": 0.1667,
+      "hit@10": 0.1667,
+      "hit@20": 0.2778
+    },
+    "FR": {
+      "count": 118,
+      "mrr": 0.574,
+      "hit@1": 0.4322,
+      "hit@5": 0.7542,
+      "hit@10": 0.8305,
+      "hit@20": 0.9068
+    }
+  }
+}
