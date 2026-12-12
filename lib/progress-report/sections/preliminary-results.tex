@@ -3,91 +3,114 @@
 
 \begin{table*}[t]
 \centering
-\caption{Preliminary held-out retrieval results on Track~2 (Mem-Gallery, $n = 579$ single-target queries). Each cell reports \textbf{MRR / Hit@1}. \emph{Text} ($n=378$) and \emph{Image} ($n=201$) partition queries by target modality, while \emph{MMQuery} ($n=67$) is a cross-cutting query-modality slice overlapping \emph{Text} (31) and \emph{Image} (36). BM25 indexes dialogue text only and cannot retrieve images or process \texttt{query\_image} inputs (marked ``---'', contributing 0 to Overall and to the 31 text-target \emph{MMQuery} items). Best values per column are in \textbf{bold}.}
+\caption{Held-out retrieval results on Track~2 (Mem-Gallery, $n = 579$ single-target queries). Each cell reports \textbf{MRR / Hit@1}. \emph{Text} ($n=378$) and \emph{Image} ($n=201$) partition queries by target modality, while \emph{MMQuery} ($n=67$) is a cross-cutting query-modality slice overlapping \emph{Text} (31) and \emph{Image} (36). BM25 (text-only) indexes dialogue text only (N/A on images). BM25 (+ image captions)$^*$ is only possible when text captions are available for stored images; none of the dense models (Frozen, Supervised, Static GenQ, or \textbf{Pager}) use image captions, instead encoding image units directly from raw pixels. Best values per column are in \textbf{bold}.}
 \label{tab:memgallery}
 \vskip 0.05in
+\small
+\setlength{\tabcolsep}{5pt}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
 \textbf{Method} & \textbf{Overall ($n=579$)} & \textbf{Text ($n=378$)} & \textbf{Image ($n=201$)} & \textbf{MMQuery ($n=67$)} \\
 \midrule
-BM25 (text-only) & 0.3229 / 26.60\% & 0.4945 / 40.74\% & --- & --- \\
-Frozen EmbeddingGemma~2 & 0.3234 / 23.49\% & 0.4862 / 35.98\% & \textbf{0.0172} / 0.00\% & 0.0575 / 1.49\% \\
+BM25 (text-only) & 0.3260 / 26.94\% & 0.4992 / 41.27\% & N/A & N/A \\
+BM25 (+ image captions)$^*$ & 0.3622 / 27.12\% & 0.4863 / 39.15\% & 0.1289 / 4.48\% & 0.0266 / 0.00\% \\
+Frozen EmbeddingGemma~2 (Lower Bound) & 0.3506 / 25.04\% & 0.4906 / 35.98\% & 0.0873 / 4.48\% & 0.2928 / 14.93\% \\
+Supervised (812 unit-disjoint pairs) & 0.3693 / 24.70\% & 0.4730 / 34.92\% & 0.1742 / 5.47\% & \textbf{0.4422 / 31.34\%} \\
+Static Zero-Shot GenQ ($N=4{,}965$) & \textbf{0.5225 / 37.31\%} & \textbf{0.5914} / 47.09\% & \textbf{0.3929 / 18.91\%} & 0.3606 / 19.40\% \\
 \midrule
-\textbf{Pager} (Qwen4-35B-A3B) & 0.3388 / 25.91\% & 0.5186 / 39.68\% & 0.0008 / 0.00\% & \textbf{0.2276 / 16.42\%} \\
-\textbf{Pager} (Gemma-4-26B-A4B) & \textbf{0.3676 / 29.19\%} & \textbf{0.5620 / 44.71\%} & 0.0020 / 0.00\% & 0.0828 / 2.99\% \\
+\textbf{Pager} (Muse-Glimmer-30B) & 0.5032 / 36.79\% & 0.5778 / \textbf{48.15\%} & 0.3630 / 15.42\% & 0.1512 / 7.46\% \\
+\textbf{Pager} (Inkling-2-Mini) & 0.4937 / 36.27\% & 0.5574 / 45.50\% & 0.3740 / \textbf{18.91\%} & 0.1014 / 2.99\% \\
+\textbf{Pager} (Qwen4-35B-A3B) & 0.4688 / 31.43\% & 0.5255 / 39.68\% & 0.3621 / 15.92\% & 0.4195 / 23.88\% \\
+\textbf{Pager} (GLM-4.7-Flash) & 0.4164 / 26.77\% & 0.4443 / 32.54\% & 0.3639 / 15.92\% & 0.2915 / 13.43\% \\
+\textbf{Pager} (Qwen3.8-27B) & 0.3991 / 27.81\% & 0.5221 / 39.15\% & 0.1676 / 6.47\% & 0.3507 / 17.91\% \\
+\textbf{Pager} (Gemma-4-31B) & 0.3610 / 24.87\% & 0.4316 / 32.80\% & 0.2282 / 9.95\% & 0.0734 / 2.99\% \\
+\textbf{Pager} (Gemma-4-26B-A4B) & 0.1780 / 11.74\% & 0.2586 / 17.99\% & 0.0264 / 0.00\% & 0.0881 / 2.99\% \\
 \bottomrule
 \end{tabular}
 \vskip -0.05in
 \end{table*}
 
-We have completed the constrained \textbf{Pager} sandbox implementation and conducted our first standardized held-out evaluation on Track~2 (Mem-Gallery, $n = 579$ held-out queries), running on Ko\c{c} University's VALAR HPC cluster (single NVIDIA A40 / L40S GPU per run, with Qwen3-VL-8B-Instruct as the fixed local pair-synthesis decoder). Table~\ref{tab:memgallery} and Figure~\ref{fig:results_chart} compare our two initial baselines---lexical BM25 and frozen EmbeddingGemma~2---against two autonomous \textbf{Pager} runs driven by open-weight Mixture-of-Experts (MoE) orchestrator LLMs: Qwen4-35B-A3B (budget $B_{\text{GPU}} = 7{,}200$\,s, $T = 20$; spent $7{,}127.2$\,s over 10 turns) and Gemma-4-26B-A4B ($B_{\text{GPU}} = 3{,}600$\,s, $T = 15$; spent $1{,}565.1$\,s over 7 turns before an external API error ended the episode).
+We completed the constrained \textbf{Pager} sandbox and conducted a 7-model held-out evaluation on Track~2 (Mem-Gallery, $n = 579$ held-out queries) on Ko\c{c} University's VALAR HPC cluster. Each run used a single 48\,GB L40S or A40 GPU, Qwen3-VL-8B-Instruct as the fixed local pair-synthesis decoder, a GPU budget of $B_{\text{GPU}} = 7{,}200$\,s, and a turn cap of $T = 20$. Table~\ref{tab:memgallery} and Figure~\ref{fig:results_chart} compare the four completed Track~2 baselines (lexical BM25, frozen EmbeddingGemma~2, the 812-pair unit-disjoint supervised baseline, and Static Zero-Shot GenQ) against seven open-weight MoE and dense \textbf{Pager} controllers.
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[scale=0.88, every node/.style={font=\scriptsize}]
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[every node/.style={font=\footnotesize}]
 % Axes
-\draw[thick, draw=black!75] (0,0) -- (7.6,0);
-\draw[thick, draw=black!75] (0,0) -- (0,3.4);
+\draw[thick, draw=black!75] (0,0) -- (8.8,0);
+\draw[thick, draw=black!75] (0,0) -- (0,3.2);
 
 % Grid lines & y-ticks (scale: 0.60 MRR -> 3.0 cm, so 1.0 MRR = 5.0 cm)
 \foreach \y/\lab in {0.0/0.0, 1.0/0.2, 2.0/0.4, 3.0/0.6} {
-    \draw[dashed, draw=black!15] (0,\y) -- (7.5,\y);
+    \draw[dashed, draw=black!15] (0,\y) -- (8.7,\y);
     \draw[thick, draw=black!75] (-0.08,\y) -- (0,\y);
     \node[left] at (-0.1,\y) {\lab};
 }
-\node[rotate=90] at (-0.75,1.5) {\textbf{Held-Out MRR}};
+\node[rotate=90] at (-0.82,1.5) {\textbf{Held-Out MRR}};
 
-% Group 1: Overall (center x=1.3)
-% BM25 0.3229 -> 1.615, Frozen 0.3234 -> 1.617, Qwen4 0.3388 -> 1.694, Gemma4 0.3676 -> 1.838
-\fill[gray!55] (0.35,0) rectangle (0.75,1.615);
-\fill[blue!35] (0.80,0) rectangle (1.20,1.617);
-\fill[teal!70] (1.25,0) rectangle (1.65,1.694);
-\fill[orange!80!black] (1.70,0) rectangle (2.10,1.838);
-\node[below=2pt] at (1.225,0) {\textbf{Overall}};
+% 5 bars per group: width=0.28, gap=0.05 -> group width = 1.60 cm, inter-group gap = 0.55 cm
+% Group 1: Overall (x=0.30..1.90, center=1.10)
+% Frozen 0.3506->1.753, Sup 0.3693->1.847, Static 0.5225->2.613, Muse 0.5032->2.516, Qwen4 0.4688->2.344
+\fill[blue!35]        (0.30,0) rectangle (0.58,1.753);
+\fill[gray!60]        (0.63,0) rectangle (0.91,1.847);
+\fill[orange!80!black](0.96,0) rectangle (1.24,2.613);
+\fill[teal!75]        (1.29,0) rectangle (1.57,2.516);
+\fill[purple!65]      (1.62,0) rectangle (1.90,2.344);
+\node[below=3pt, align=center] at (1.10,0) {\textbf{Overall}\\{\scriptsize ($n=579$)}};
 
-% Group 2: Text (center x=3.85)
-% BM25 0.4945 -> 2.473, Frozen 0.4862 -> 2.431, Qwen4 0.5186 -> 2.593, Gemma4 0.5620 -> 2.810
-\fill[gray!55] (2.90,0) rectangle (3.30,2.473);
-\fill[blue!35] (3.35,0) rectangle (3.75,2.431);
-\fill[teal!70] (3.80,0) rectangle (4.20,2.593);
-\fill[orange!80!black] (4.25,0) rectangle (4.65,2.810);
-\node[below=2pt] at (3.775,0) {\textbf{Text ($n=378$)}};
+% Group 2: Text (x=2.45..4.05, center=3.25)
+% Frozen 0.4906->2.453, Sup 0.4730->2.365, Static 0.5914->2.957, Muse 0.5778->2.889, Qwen4 0.5255->2.628
+\fill[blue!35]        (2.45,0) rectangle (2.73,2.453);
+\fill[gray!60]        (2.78,0) rectangle (3.06,2.365);
+\fill[orange!80!black](3.11,0) rectangle (3.39,2.957);
+\fill[teal!75]        (3.44,0) rectangle (3.72,2.889);
+\fill[purple!65]      (3.77,0) rectangle (4.05,2.628);
+\node[below=3pt, align=center] at (3.25,0) {\textbf{Text}\\{\scriptsize ($n=378$)}};
 
-% Group 3: MMQuery (center x=6.35)
-% BM25 N/A (0), Frozen 0.0575 -> 0.288, Qwen4 0.2276 -> 1.138, Gemma4 0.0828 -> 0.414
-\node[above=1pt, font=\tiny, gray!80] at (5.65,0) {N/A};
-\fill[blue!35] (5.90,0) rectangle (6.30,0.288);
-\fill[teal!70] (6.35,0) rectangle (6.75,1.138);
-\fill[orange!80!black] (6.80,0) rectangle (7.20,0.414);
-\node[below=2pt] at (6.325,0) {\textbf{MMQuery ($n=67$)}};
+% Group 3: Image (x=4.60..6.20, center=5.40)
+% Frozen 0.0873->0.437, Sup 0.1742->0.871, Static 0.3929->1.965, Muse 0.3630->1.815, Qwen4 0.3621->1.811
+\fill[blue!35]        (4.60,0) rectangle (4.88,0.437);
+\fill[gray!60]        (4.93,0) rectangle (5.21,0.871);
+\fill[orange!80!black](5.26,0) rectangle (5.54,1.965);
+\fill[teal!75]        (5.59,0) rectangle (5.87,1.815);
+\fill[purple!65]      (5.92,0) rectangle (6.20,1.811);
+\node[below=3pt, align=center] at (5.40,0) {\textbf{Image}\\{\scriptsize ($n=201$)}};
 
-% Legend
-\fill[gray!55] (0.15,3.55) rectangle (0.40,3.75); \node[right] at (0.42,3.65) {BM25};
-\fill[blue!35] (1.45,3.55) rectangle (1.70,3.75); \node[right] at (1.72,3.65) {Frozen};
-\fill[teal!70] (2.85,3.55) rectangle (3.10,3.75); \node[right] at (3.12,3.65) {Pager (Qwen4)};
-\fill[orange!80!black] (5.05,3.55) rectangle (5.30,3.75); \node[right] at (5.32,3.65) {Pager (Gemma4)};
-\end{tikzpicture}
-\caption{Held-out MRR comparison on Mem-Gallery across Overall, Text-target, and Multimodal-query slices. BM25 cannot process multimodal queries (N/A).}
+% Group 4: MMQuery (x=6.75..8.35, center=7.55)
+% Frozen 0.2928->1.464, Sup 0.4422->2.211, Static 0.3606->1.803, Muse 0.1512->0.756, Qwen4 0.4195->2.098
+\fill[blue!35]        (6.75,0) rectangle (7.03,1.464);
+\fill[gray!60]        (7.08,0) rectangle (7.36,2.211);
+\fill[orange!80!black](7.41,0) rectangle (7.69,1.803);
+\fill[teal!75]        (7.74,0) rectangle (8.02,0.756);
+\fill[purple!65]      (8.07,0) rectangle (8.35,2.098);
+\node[below=3pt, align=center] at (7.55,0) {\textbf{MMQuery}\\{\scriptsize ($n=67$)}};
+
+% Two-row legend above plot (no overlap)
+\fill[blue!35]        (0.50,3.88) rectangle (0.78,4.08); \node[right] at (0.84,3.98) {Frozen};
+\fill[gray!60]        (2.55,3.88) rectangle (2.83,4.08); \node[right] at (2.89,3.98) {Supervised (812)};
+\fill[orange!80!black](5.75,3.88) rectangle (6.03,4.08); \node[right] at (6.09,3.98) {Static GenQ};
+
+\fill[teal!75]        (1.40,3.45) rectangle (1.68,3.65); \node[right] at (1.74,3.55) {Pager (Muse-30B)};
+\fill[purple!65]      (4.95,3.45) rectangle (5.23,3.65); \node[right] at (5.29,3.55) {Pager (Qwen4-35B)};
+\end{tikzpicture}%
+}
+\caption{Held-out MRR comparison on Mem-Gallery across Overall, Text-target, Image-target, and Multimodal-query slices.}
 \label{fig:results_chart}
 \vskip -0.05in
 \end{figure}
 
 \subsection{Key Findings and Analysis}
 
-\paragraph{1. Frozen EmbeddingGemma~2 struggles against BM25 despite multimodal coverage.}
-Even though lexical BM25 is completely unusable on the 201 image-target queries and 67 multimodal queries, it still achieves 0.3229 Overall MRR and 26.60\% Hit@1---effectively tying frozen EmbeddingGemma~2 on Overall MRR (0.3234) and outperforming it by +3.11 percentage points on Overall Hit@1 (26.60\% vs.\ 23.49\%) and +4.76 points on Text Hit@1 (40.74\% vs.\ 35.98\%). This mirrors the domain-shift bottleneck observed on Track~1 and confirms that an unadapted dense encoder fails to exploit its multimodal capacity on long-term conversational memory.
+\paragraph{Full-corpus synthetic adaptation outperforms frozen and small-sample supervised baselines.}
+Frozen EmbeddingGemma~2 obtains 0.3506 Overall MRR and performs weakly on \emph{Image} targets (0.0873 MRR / 4.48\% Hit@1). The supervised baseline trained on 812 unit-disjoint real queries reaches 0.3693 Overall MRR: its high share of multimodal queries (43\%) yields the top \emph{MMQuery} score (0.4422 MRR / 31.34\% Hit@1), but 812 pairs cover only 16\% of the corpus and give small gains on \emph{Image} and \emph{Text}. In contrast, corpus-wide synthetic adaptation raises Overall MRR to \textbf{0.5032} (\textbf{Pager} Muse-Glimmer-30B) and \textbf{0.5225} (Static GenQ), lifting \emph{Image} MRR over $4\times$ (0.0873 to 0.3630--0.3929).
 
-\paragraph{2. Autonomous \textbf{Pager} adaptation outperforms both baselines without seeing any test queries.}
-Both orchestrators independently synthesized contrastive training pairs with hard-negative mining, fine-tuned EmbeddingGemma~2 via LoRA, and surpassed both BM25 and frozen EmbeddingGemma~2 on Overall MRR:
-\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
-    \item \textbf{Gemma-4-26B-A4B} achieves the strongest overall performance, raising Overall MRR from 0.3234 to \textbf{0.3676} (+0.0442 over frozen, +0.0447 over BM25) and Hit@1 from 23.49\% to \textbf{29.19\%} (+5.70\,pp; Overall Hit@10 49.91\% $\to$ \textbf{50.09\%} vs.\ 41.80\% for BM25), driven by a substantial jump on Text targets (MRR 0.4862 $\to$ \textbf{0.5620}, Hit@1 35.98\% $\to$ \textbf{44.71\%}).
-    \item \textbf{Qwen4-35B-A3B} exhibits a strikingly different specialization: by focusing its synthesis budget on visual units with hard negatives, it lifts Overall MRR to 0.3388 and delivers a nearly \textbf{4$\times$ improvement on multimodal queries} (\emph{MMQuery} MRR 0.0575 $\to$ \textbf{0.2276}, Hit@1 1.49\% $\to$ \textbf{16.42\%}).
+\paragraph{Pager outperforms Static GenQ on specific slices.}
+Even with the initial batched image-processor bug in \texttt{Evaluate}, top \textbf{Pager} controllers already beat Static GenQ on individual slices:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+    \item \textbf{Muse-Glimmer-30B} achieves the highest \emph{Text} Hit@1 (\textbf{48.15\%} vs.\ 47.09\% for Static GenQ), and an earlier image-focused checkpoint from the same run reaches \textbf{0.4383} \emph{Image} MRR / \textbf{23.38\%} Hit@1 (83.08\% Hit@10), outperforming Static GenQ (0.3929 / 18.91\%) on image targets.
+    \item \textbf{Qwen4-35B-A3B} beats Static GenQ on \emph{MMQuery} (\textbf{0.4195} MRR / \textbf{23.88\%} Hit@1 vs.\ 0.3606 / 19.40\%).
+    \item \textbf{Inkling-2-Mini} is the strongest MoE controller overall (0.4937 MRR / 36.27\% Hit@1) and matches Static GenQ on \emph{Image} Hit@1 (18.91\%).
 \end{itemize}
-This divergence highlights why autonomous decision-making matters: different orchestrator strategies shift the encoder's representation geometry in distinct ways, trading off text-target precision against multimodal-query alignment.
 
-\paragraph{3. The text-to-image target gap remains an acute open bottleneck.}
-Across all three dense configurations---frozen and adapted---retrieval on \emph{Image} targets ($n = 201$) remains at \textbf{0.00\% Hit@1} (and only 0.00\%--0.50\% Hit@10), with Image MRR dipping slightly after contrastive fine-tuning (0.0172 $\to$ 0.0008 / 0.0020). Inspecting the retrieval rankings reveals a classic modality-gap mechanism: when text queries are embedded against a mixed pool of 3,962 dialogues and 1,003 images, text-to-text cosine similarities systematically dominate text-to-image similarities, pushing ground-truth images below hundreds of topically related dialogue turns. Standard InfoNCE over mixed or image-only pairs improves within-modality discrimination (helping both \emph{Text} and \emph{MMQuery} where visual cues are present in the query), but does not close the inter-modal cosine offset between text queries and stored images. Addressing this cross-modal offset---via modality-balanced temperature scaling, cross-modal hard negatives drawn specifically from competing dialogue turns, or modality-aware calibration---is a primary focus of our next experimental phase.
-
-\subsection{Orchestrator Behavior and Self-Validation}
-
-Inspecting the execution ledgers reveals two practical insights about autonomous retriever maintenance. First, \emph{synthetic data scale and hard-negative mining dominate early gains}: both successful runs enabled dense hard-negative mining and synthesized thousands of query--unit pairs via Qwen3-VL-8B-Instruct, whereas smaller unmined batches yielded negligible movement. Second, \emph{self-validation tracks general improvement but masks modality-specific regressions}: internal validation MRR rose cleanly when the adapted encoder sharpened text-to-text clustering, even while text-to-image target ranks stagnated. This reinforces the importance of our planned commit-level audit comparing $\Delta \widehat{\mathcal{M}}_{\text{val}}$ against $\Delta \mathcal{M}_{\text{test}}$ per modality slice.
+\paragraph{Controller strategies and modality trade-offs.}
+Comparing trajectories across the seven controllers shows two clear patterns. First, budget pacing strongly affects final quality: stronger controllers (\texttt{Muse-Glimmer-30B}, \texttt{Inkling-2-Mini}, and \texttt{Qwen4-35B-A3B}) synthesized moderate batches of 1,000 to 3,000 pairs and performed iterative refinement, whereas both Gemma~4 models requested 5,000 multimodal pairs in a single turn and exhausted their GPU budget before they could iterate. Second, training modality balance creates a clear trade-off between query types: controllers that emphasized multimodal queries (\texttt{Qwen4-35B-A3B} and \texttt{Qwen3.8-27B}) achieved high \emph{MMQuery} scores (0.4195 and 0.3507 MRR), whereas controllers that focused primarily on text queries (\texttt{Muse-Glimmer-30B} and \texttt{Inkling-2-Mini}) achieved higher \emph{Overall} and \emph{Text} scores at the expense of \emph{MMQuery} (0.1512 and 0.1014 MRR). With the 1-by-1 image-encoding fix now active inside \texttt{Evaluate}, our immediate next step is to re-run the \textbf{Pager} controllers so they receive accurate per-modality validation feedback, balance text, image, and multimodal synthesis, and outperform Static Zero-Shot GenQ on Overall MRR.

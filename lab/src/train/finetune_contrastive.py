@@ -505,22 +505,25 @@ def run_contrastive_training(args) -> Dict[str, Any]:
                     if hn and hn["doc_id"] not in seen_hn_ids:
                         seen_hn_ids.add(hn["doc_id"])
                         uniq_hns.append(hn)
+                        if len(uniq_hns) >= 32:
+                            break
                 if uniq_hns:
                     hn_doc_ids = [h["doc_id"] for h in uniq_hns]
                     hn_img_idx = [i for i, h in enumerate(uniq_hns) if h.get("doc_img_path") is not None]
                     hn_txt_idx = [i for i, h in enumerate(uniq_hns) if h.get("doc_img_path") is None]
                     hn_parts: Dict[int, Any] = {}
-                    if hn_txt_idx:
-                        ht_emb = self.forward_text([uniq_hns[i]["doc_text"] for i in hn_txt_idx]).to(d_emb.dtype)
-                        for pos, row in zip(hn_txt_idx, ht_emb):
-                            hn_parts[pos] = row
-                    if hn_img_idx:
-                        hi_emb = self.forward_images(
-                            [str(uniq_hns[i]["doc_img_path"]) for i in hn_img_idx]
-                        ).to(d_emb.dtype)
-                        for pos, row in zip(hn_img_idx, hi_emb):
-                            hn_parts[pos] = row
-                    hn_emb = torch.stack([hn_parts[i] for i in range(len(uniq_hns))], dim=0)
+                    with torch.no_grad():
+                        if hn_txt_idx:
+                            ht_emb = self.forward_text([uniq_hns[i]["doc_text"] for i in hn_txt_idx]).to(d_emb.dtype)
+                            for pos, row in zip(hn_txt_idx, ht_emb):
+                                hn_parts[pos] = row
+                        if hn_img_idx:
+                            hi_emb = self.forward_images(
+                                [str(uniq_hns[i]["doc_img_path"]) for i in hn_img_idx]
+                            ).to(d_emb.dtype)
+                            for pos, row in zip(hn_img_idx, hi_emb):
+                                hn_parts[pos] = row
+                        hn_emb = torch.stack([hn_parts[i] for i in range(len(uniq_hns))], dim=0)
 
             queue_emb = self.queue.clone().detach() if self.use_queue else None
             loss = compute_contrastive_loss(
@@ -626,7 +629,7 @@ def run_contrastive_training(args) -> Dict[str, Any]:
     optimizer = torch.optim.AdamW(
         filter(lambda p: p.requires_grad, model.parameters()),
         lr=args.lr,
-        weight_decay=args.weight_decay,
+        weight_decay=getattr(args, "weight_decay", 0.01),
     )
     use_fp16_scaler = device.type == "cuda" and dtype == torch.float16
     scaler = torch.amp.GradScaler("cuda", enabled=use_fp16_scaler)

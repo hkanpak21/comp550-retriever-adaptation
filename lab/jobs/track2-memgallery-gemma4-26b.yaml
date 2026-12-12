@@ -1,11 +1,11 @@
-# Run config for Track 2 (Mem-Gallery) using gemma-4-26b-a4b-it via Google OpenAI-compatible endpoint.
+# Run config for Track 2 (Mem-Gallery) using google/gemma-4-26b-a4b-it via OpenRouter.
 topic: track2-memgallery-gemma4-26b
 tools: pager.sandbox_tools:track2_registry
 data_dir: ../data/mem_gallery
 problem: {file: problems/track2-raw.md}
 loop:
-  gpu_hours: 1.0
-  max_turns: 15
+  gpu_hours: 2.0
+  max_turns: 20
   show_turn_cap: true
   steps_in_context: 3
   observation_steps_in_context: 3
@@ -14,8 +14,8 @@ loop:
   seed: 0
 llm:
   kind: openai
-  model: gemma-4-26b-a4b-it
-  base_url: https://generativelanguage.googleapis.com/v1beta/openai
-  api_key_env: GEMINI_API_KEY
+  model: google/gemma-4-26b-a4b-it
+  base_url: https://openrouter.ai/api/v1
+  api_key_env: OPENROUTER_API_KEY
   temperature: 0.6
   max_tokens: 4096

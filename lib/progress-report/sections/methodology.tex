@@ -1,7 +1,7 @@
 \section{Methodology}
 \label{sec:methodology}
 
-Rather than extending a fixed-schedule unsupervised adaptation pipeline such as GPL \citep{WTRG22} or CREAM \citep{SKK+26}, we devise our own agentic runtime, \textbf{Pager}. \textbf{Pager} treats standard representation learning primitives---synthetic query generation, hard-negative mining, contrastive fine-tuning with LoRA \citep{HSW+22}, and self-validation---as discrete actions inside a compute-accounted decision loop controlled by an LLM agent. Figure~\ref{fig:overview} illustrates the end-to-end architecture.
+Rather than extending a fixed-schedule adaptation pipeline such as GPL \citep{WTRG22} or CREAM \citep{SKK+26}, we implement an agentic runtime called \textbf{Pager}. \textbf{Pager} exposes standard representation-learning steps (synthetic query generation, hard-negative mining, contrastive fine-tuning with LoRA \citep{HSW+22}, and self-validation) as discrete tools inside a compute-accounted loop controlled by an LLM agent. Figure~\ref{fig:overview} shows the architecture.
 
 \begin{figure*}[t]
 \centering
@@ -67,7 +67,7 @@ At turn $t \in \{1, \dots, T\}$, the agent chooses a tool action $a_t$ and incur
 \sum_{t=1}^{T} c(a_t) \le B_{\text{GPU}},
 \label{eq:budget}
 \end{equation}
-where $\mathcal{Q}_{\text{test}}$ is strictly hidden from the agent policy $\pi$ throughout the episode. Crucially, $c(a_t)$ accounts for all GPU work---synthetic pair generation, encoder fine-tuning, re-indexing, and validation scoring, \emph{including runs that are later rolled back}---while the orchestrator LLM's own inference tokens are excluded so that \textbf{Pager} can be compared against fixed-schedule baselines at equal GPU-time.
+where $\mathcal{Q}_{\text{test}}$ remains hidden from the agent policy $\pi$ throughout the episode. The cost $c(a_t)$ accounts for all GPU work (synthetic pair generation, encoder fine-tuning, re-indexing, and validation scoring, including runs that are later rolled back), while the orchestrator LLM's own inference tokens are excluded so that \textbf{Pager} can be compared against fixed-schedule baselines at equal GPU-time.
 
 \paragraph{Contrastive adaptation objective.}
 When the agent trains on synthesized query--unit pairs $\{(q_i, u_i^+)\}$ with negative pool $\mathcal{N}_i$ (combining in-batch negatives and optional mined hard negatives), we fine-tune EmbeddingGemma~2 with a temperature-scaled InfoNCE loss over mini-batches $\mathcal{B}$:
@@ -105,4 +105,7 @@ In the current phase of the project, we implement the \textbf{constrained settin
 \end{itemize}
 
 \paragraph{Sandbox integrity rules.}
-To guarantee fair, reproducible comparisons across orchestrators and baselines, four rules are strictly enforced: (1)~all synthetic queries must come from the fixed local decoder tool and are never written directly by the orchestrator LLM; (2)~no sub-agents are spawned, keeping every decision traceable in a single trajectory; (3)~no web search or external data access is permitted; and (4)~a hard turn cap and GPU-time budget guard against unbounded loops.
+To keep comparisons across controllers and baselines reproducible, four rules are enforced: (1)~all synthetic queries come from the fixed local decoder tool and are never written directly by the orchestrator LLM; (2)~no sub-agents are spawned, keeping every decision traceable in one trajectory; (3)~no web search or external data access is permitted; and (4)~a hard turn cap and GPU-time budget prevent unbounded loops.
+
+\paragraph{Implementation and compute accounting.}
+Three engineering details govern how the sandbox executes on GPU hardware. First, all GPU-intensive calls (pair synthesis, fine-tuning, corpus indexing, and validation scoring) are timed with explicit CUDA synchronization (\texttt{torch.cuda.synchronize}) and checked against a pre-action cost estimate before execution, so no single call can silently exceed $B_{\text{GPU}}$. Second, the sandbox enforces strict unit isolation between validation and training: corpus units sampled by \texttt{Build Validation Set} are recorded and excluded from all subsequent \texttt{Synthesize Pairs} calls, preventing target leakage into internal validation scores. Third, during contrastive fine-tuning, multimodal queries interleave text and query images via the \texttt{<|image|>} token in a single forward pass, duplicate positive targets within a mini-batch are masked out of the denominator of Eq.~\ref{eq:infonce}, and mined hard negatives are encoded without gradients (capped per batch) to fit comfortably on a single 48\,GB GPU.

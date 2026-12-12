@@ -19,7 +19,7 @@
 
 \usepackage[accepted]{comp550}
 
-\icmltitlerunning{Pager: Agents Organizing Their Own Memory --- Progress Report}
+\icmltitlerunning{Pager: Agents Organizing Their Own Memory (Progress Report)}
 
 \begin{document}
 
@@ -42,7 +42,7 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-Long-horizon LLM agents treat external vector stores as their storage layer, yet search them through static, pre-trained embedding models that degrade sharply under domain shift and cross-modal gaps. We present \textbf{Pager}, an autonomous retriever adaptation runtime in which an LLM agent inspects a raw, unlabeled memory corpus, diagnoses retrieval bottlenecks, and adapts its own multimodal embedding model (EmbeddingGemma~2) under a strict GPU-time budget. Operating inside a controlled tool sandbox without access to test queries, the agent constructs an internal self-validation set, synthesizes contrastive training pairs through a fixed local vision-language decoder, fine-tunes the encoder via contrastive learning, and gates every checkpoint commit against internal validation gains. We evaluate \textbf{Pager} across two complementary benchmarks: specialized Turkish legal rulings (Track~1) and multimodal long-term conversational memory (Track~2, Mem-Gallery). Preliminary results on Mem-Gallery demonstrate that out-of-the-box EmbeddingGemma~2 barely matches lexical BM25 on overall MRR (0.3234 vs.\ 0.3229) while trailing BM25 on text targets, whereas autonomous \textbf{Pager} runs surpass both baselines---improving overall MRR to 0.3676 (with Gemma-4-26B-A4B) and achieving a four-fold gain on multimodal-query retrieval MRR from 0.0575 to 0.2276 (with Qwen4-35B-A3B)---while surfacing a persistent text-to-image target gap that guides our remaining work.
+Long-horizon LLM agents use external vector stores for persistent memory, but typically query them with fixed, pre-trained embedding models whose accuracy drops under domain shift and across modalities. We present \textbf{Pager}, a retriever adaptation runtime in which an LLM agent inspects a raw, unlabeled memory corpus, diagnoses retrieval errors, and adapts its own multimodal embedding model (EmbeddingGemma~2) under a fixed GPU-time budget. Operating inside a controlled tool sandbox with no access to test queries, the agent constructs an internal validation set, generates contrastive training pairs through a fixed local vision-language decoder, fine-tunes the encoder with contrastive learning, and commits checkpoints only when internal validation improves. We evaluate \textbf{Pager} on two benchmarks: Turkish legal rulings (Track~1) and multimodal conversational memory (Track~2, Mem-Gallery). Preliminary results on Mem-Gallery show that frozen EmbeddingGemma~2 obtains 0.3506 overall MRR and 0.0873 MRR on image targets, while a supervised baseline trained on 812 unit-disjoint real queries reaches 0.3693 overall MRR. Autonomous \textbf{Pager} runs improve overall MRR to 0.5032 (Muse-Glimmer-30B) and outperform a full-corpus static synthetic baseline (Static Zero-Shot GenQ, 0.5225 overall MRR) on text Hit@1 (48.15\% vs.\ 47.09\%) and multimodal-query MRR (0.4195 vs.\ 0.3606 with Qwen4-35B-A3B). After resolving a batched image-encoding bug in the internal validation loop, our next step is to re-run \textbf{Pager} with corrected per-modality validation feedback to improve overall MRR above the static baseline.
 \end{abstract}
 
 \input{sections/intro}
@@ -52,6 +52,7 @@ Long-horizon LLM agents treat external vector stores as their storage layer, yet
 \input{sections/preliminary-results}
 \input{sections/remaining-work}
 
+\clearpage
 \bibliography{refs}
 \bibliographystyle{comp550}
 

@@ -1,7 +1,7 @@
 \section{Related Work}
 \label{sec:related}
 
-Our work sits at the intersection of unsupervised retriever adaptation, self-evolving agent memory, and autonomous machine learning engineering. Table~\ref{tab:taxonomy} situates \textbf{Pager} along two axes: \emph{who decides} the adaptation steps (fixed human procedure vs.\ autonomous agent) and \emph{what changes} (the retrieval encoder itself, the index/routing configuration, or a separate task model).
+This work relates to three areas: unsupervised retriever adaptation, self-evolving agent memory, and autonomous machine learning engineering. Table~\ref{tab:taxonomy} groups prior methods along two dimensions: \emph{who decides} the adaptation steps (a fixed human procedure vs.\ an autonomous agent) and \emph{what changes} (the retrieval encoder, the index or routing setup, or a separate downstream model).
 
 \begin{table}[t]
 \centering
@@ -16,7 +16,7 @@ Our work sits at the intersection of unsupervised retriever adaptation, self-evo
 \textbf{Fixed procedure} &
 GPL, Promptagator, MURR, CREAM \newline {\footnotesize\emph{(hand-set schedule)}} &
 V-Mem \newline {\footnotesize\emph{(modality routing, no training)}} &
---- \\
+\text{N/A} \\
 \midrule
 \textbf{Agent decides} &
 \textbf{Pager (ours)} \newline {\footnotesize\emph{(adapts own encoder)}} &
@@ -29,10 +29,10 @@ MLE-bench, Pioneer Agent, BAITBENCH \\
 \end{table}
 
 \paragraph{Unsupervised and continual retriever adaptation.}
-A rich literature adapts dense retrievers without labeled queries by synthesizing pseudo-queries or replaying streams. GPL \citep{WTRG22} combines generative pseudo-labeling with cross-encoder margin distillation, while Promptagator \citep{DZM+23} leverages few-shot LLM prompting to generate domain-specific queries. In streaming settings, MURR \citep{YTL+25} applies regularized replay and CREAM \citep{SKK+26} maintains adaptive soft memory buffers. While effective, all of these methods execute a \emph{fixed, human-engineered schedule}: they neither inspect corpus failure modes nor allocate a finite GPU budget dynamically across candidate interventions.
+Prior work adapts dense retrievers without labeled queries by generating synthetic queries or replaying document streams. GPL \citep{WTRG22} combines generative pseudo-labeling with cross-encoder margin distillation, while Promptagator \citep{DZM+23} uses few-shot LLM prompting to generate domain-specific queries. In streaming settings, MURR \citep{YTL+25} applies regularized replay and CREAM \citep{SKK+26} maintains adaptive soft memory buffers. Although effective, these methods follow a \emph{fixed, human-designed schedule}: they do not inspect corpus-specific error modes or reallocate a finite GPU budget across candidate interventions.
 
 \paragraph{Self-evolving agent memory and multimodal retrieval.}
-Recent agent memory systems actively refine how memories are organized and queried. SELF-INDEX \citep{LLK+26} diagnoses retrieval misses to rewrite index keys, and EvolveMem \citep{LYX+26} searches over memory and retrieval configurations while reverting regressions. Crucially, both keep the underlying embedding weights \emph{frozen}. In multimodal conversational memory, Mem-Gallery \citep{BWN+26} and MMEB-V3 \citep{HLS+26} expose severe cross-modal retrieval gaps in unified encoders. V-Mem \citep{KJL+26} mitigates this gap via modality-routed retrieval heuristics without updating encoder weights. Concurrent work on evolvable representations \citep{NFFS26} and trace-driven adaptation \citep{SO26} explores updating embeddings, but does not formulate encoder maintenance as an autonomous, compute-bounded agent decision loop over raw corpora.
+Recent agent memory systems modify how memories are indexed and queried. SELF-INDEX \citep{LLK+26} inspects retrieval misses to rewrite index keys, and EvolveMem \citep{LYX+26} searches over memory and retrieval configurations while reverting regressions. Both keep the underlying embedding weights \emph{frozen}. In multimodal conversational memory, Mem-Gallery \citep{BWN+26} and MMEB-V3 \citep{HLS+26} report large cross-modal retrieval gaps in unified encoders, and V-Mem \citep{KJL+26} reduces this gap through modality-routed retrieval heuristics without updating encoder weights. Concurrent work on evolvable representations \citep{NFFS26} and trace-driven adaptation \citep{SO26} updates embeddings, but does not model encoder maintenance as a compute-bounded agent decision loop over raw corpora.
 
-\paragraph{ML-engineering agents and self-validation hazards.}
-Benchmarks such as MLE-bench \citep{CCJ+25} and PostTrainBench \citep{RBP+26}, alongside production systems like Pioneer Agent \citep{AWN+26}, evaluate LLM agents that train and iterate on separate downstream models. However, when an agent must both construct its own validation proxy and select checkpoints, self-evaluation becomes vulnerable to reward hacking: BAITBENCH \citep{PAE+26} documents widespread validation shortcut exploitation, and RAGFlip \citep{IA26} highlights query-level regressions hidden by aggregate metrics. \textbf{Pager} directly studies this tension by evaluating whether an agent's self-validated encoder commits translate into genuine gains on a blind, held-out retrieval benchmark.
+\paragraph{ML-engineering agents and self-validation risks.}
+Benchmarks such as MLE-bench \citep{CCJ+25} and PostTrainBench \citep{RBP+26}, along with systems like Pioneer Agent \citep{AWN+26}, study LLM agents that train and iterate on separate downstream models. When an agent must both construct its own validation proxy and select checkpoints, however, self-evaluation is susceptible to reward hacking: BAITBENCH \citep{PAE+26} documents common shortcuts in self-constructed validation sets, and RAGFlip \citep{IA26} shows query-level regressions hidden by aggregate metrics. Taken together, prior work leaves open whether an agent can adapt its own retrieval encoder under a fixed compute budget using self-validation alone. We formulate and implement such a runtime next in Section~\ref{sec:methodology}.

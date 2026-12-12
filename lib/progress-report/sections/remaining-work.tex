@@ -1,14 +1,13 @@
 \section{Remaining Work and Timeline}
 \label{sec:remaining}
 
-With the constrained \textbf{Pager} runtime validated end-to-end on VALAR and preliminary Mem-Gallery results established, our remaining work through the final report (January 17) focuses on five concrete milestones summarized in Table~\ref{tab:timeline}:
+With the sandbox, training pipeline, and Track~2 evaluation harness verified on VALAR, our remaining work through the final report (January 17) focuses on four main steps (Table~\ref{tab:timeline}):
 
 \begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
-    \item \textbf{Track~1 constrained-sandbox runs.} Execute the identical constrained \textbf{Pager} runtime on the 100,000-document \emph{Yarg\i tay} legal corpus across multiple orchestrator models and evaluate once on the blind 197-query held-out split.
-    \item \textbf{Equal-compute baselines.} Implement and run fixed-schedule GPL \citep{WTRG22}, CREAM \citep{SKK+26}, V-Mem \citep{KJL+26}, and Hybrid BM25+Dense RRF under the exact same GPU-time budget $B_{\text{GPU}}$ on both tracks.
-    \item \textbf{Closing the Track~2 image-target gap.} Investigate why text-to-image target retrieval remains at 0.00\% Hit@1 by testing cross-modal hard negatives (pairing image targets with confusable dialogue turns) and modality-calibration losses.
-    \item \textbf{Open Setting \& Paper Library.} Extend beyond the discrete tool sandbox to an \emph{Open Setting} where a larger coding agent (up to $\sim$500B parameters) operates with terminal access only, writing its own data-synthesis and training scripts---evaluated both \emph{with} and \emph{without} a curated local library of embedding and retrieval papers it can read and implement.
-    \item \textbf{Self-validation \& compute-efficiency analysis.} Measure commit-level agreement between $\Delta \widehat{\mathcal{M}}_{\text{val}}$ and $\Delta \mathcal{M}_{\text{test}}$ across controllers to quantify Goodhart's law risk \citep{PAE+26}, and plot Pareto frontiers of held-out MRR versus cumulative GPU-hours.
+    \item \textbf{Track~2 re-runs with fixed validation.} Re-run the \textbf{Pager} controllers on Mem-Gallery with the 1-by-1 image-encoding fix active in \texttt{Evaluate}, and test balanced multimodal pair synthesis with cross-modal hard negatives to improve on Static Zero-Shot GenQ in Overall MRR.
+    \item \textbf{Track~1 runs and additional baselines.} Run the constrained \textbf{Pager} runtime on the 100,000-document \emph{Yarg\i tay} legal corpus and evaluate once on the blind 197-query held-out split, alongside applicable equal-compute baselines (such as static synthetic adaptation or hybrid BM25+Dense retrieval where appropriate for each track).
+    \item \textbf{Open Setting exploration.} Explore an unconstrained \emph{Open Setting} in which a coding agent operates with terminal access rather than a fixed tool list, writing its own synthesis and training scripts, and compare runs with and without a local library of retrieval papers as time permits.
+    \item \textbf{Self-validation and compute analysis.} Measure commit-level agreement between $\Delta \widehat{\mathcal{M}}_{\text{val}}$ and $\Delta \mathcal{M}_{\text{test}}$ across controllers to assess Goodhart's law risk \citep{PAE+26}, and compare held-out MRR against cumulative GPU-time across methods.
 \end{enumerate}
 
 \begin{table}[h]
@@ -21,9 +20,9 @@ With the constrained \textbf{Pager} runtime validated end-to-end on VALAR and pr
 \toprule
 \textbf{Phase} & \textbf{Key Deliverables} & \textbf{Target Date} \\
 \midrule
-Mid-Dec & Track~1 constrained runs + Track~2 image-target diagnostics & Dec 20 \\
-Late Dec & Equal-compute GPL, CREAM, V-Mem, and Hybrid RRF baselines & Dec 27 \\
-Early Jan & Open Setting (with \& without Paper Library) + Pareto analysis & Jan 10 \\
+Mid-Dec & Track~2 Pager re-runs (fixed validation) + Track~1 runs & Dec 20 \\
+Late Dec & Applicable equal-compute baselines on Track~1 and Track~2 & Dec 27 \\
+Early Jan & Open Setting experiments + validation and compute analysis & Jan 10 \\
 Mid-Jan & Final report (8 pages) and final project presentation & Jan 17 \\
 \bottomrule
 \end{tabular}%

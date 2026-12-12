@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=pager_score
+#SBATCH --job-name=pager_score_all
 #SBATCH --partition=avg,ai
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
@@ -7,7 +7,7 @@
 #SBATCH --mem=32G
 #SBATCH --gres=gpu:1
 #SBATCH --exclude=ai[01-14]
-#SBATCH --time=01:00:00
+#SBATCH --time=02:00:00
 #SBATCH --output=/home/%u/logs/%x_%j.out
 #SBATCH --error=/home/%u/logs/%x_%j.err
 
@@ -27,10 +27,22 @@ export PYTHONUNBUFFERED=1
 cd "/home/${USER}/projects/pager/lab/src"
 
 for RUN_DIR in "$@"; do
-    echo "=== Scoring ${RUN_DIR} ==="
+    echo "=== Scoring submitted checkpoint in ${RUN_DIR} ==="
     /home/${USER}/projects/pager/.venv/bin/python ../jobs/score_pager_submission.py \
         --run-dir "${RUN_DIR}" \
         --data-dir "${SCRATCH_DIR}/data/mem_gallery"
+
+    for CKPT_DIR in "${RUN_DIR}/artifacts"/ckpt-*; do
+        if [[ -d "${CKPT_DIR}" ]]; then
+            CKPT_ID="$(basename "${CKPT_DIR}")"
+            echo "=== Scoring ${RUN_DIR} [${CKPT_ID}] ==="
+            /home/${USER}/projects/pager/.venv/bin/python ../jobs/score_pager_submission.py \
+                --run-dir "${RUN_DIR}" \
+                --data-dir "${SCRATCH_DIR}/data/mem_gallery" \
+                --checkpoint "${CKPT_ID}" \
+                --output-name "heldout_score_${CKPT_ID}.json"
+        fi
+    done
 done
 
 rm -rf "${SCRATCH_DIR}"

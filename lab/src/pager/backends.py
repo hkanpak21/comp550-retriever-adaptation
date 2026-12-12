@@ -386,18 +386,19 @@ class EncoderBackend:
                 else:
                     import torch
 
-                    if self.processor is not None:
-                        inputs = self.processor(images=batch_imgs, return_tensors="pt")
-                    elif self.image_processor is not None:
-                        inputs = self.image_processor(images=batch_imgs, return_tensors="pt")
-                    else:
-                        raise RuntimeError("No image processor available on encoder backend")
-                    inputs = {k: v.to(self.device) for k, v in inputs.items()}
-                    with torch.no_grad():
-                        emb = self._pool_outputs(
-                            self.model(**inputs), attention_mask=inputs.get("attention_mask")
-                        )
-                        all_embs.append(emb.cpu().to(torch.float32).numpy())
+                    for img in batch_imgs:
+                        if self.processor is not None:
+                            inputs = self.processor(images=[img], return_tensors="pt")
+                        elif self.image_processor is not None:
+                            inputs = self.image_processor(images=[img], return_tensors="pt")
+                        else:
+                            raise RuntimeError("No image processor available on encoder backend")
+                        inputs = {k: v.to(self.device) for k, v in inputs.items()}
+                        with torch.no_grad():
+                            emb = self._pool_outputs(
+                                self.model(**inputs), attention_mask=inputs.get("attention_mask")
+                            )
+                            all_embs.append(emb[:1].cpu().to(torch.float32).numpy())
         return np.concatenate(all_embs, axis=0), timer["seconds"]
 
     def encode_corpus(
@@ -436,6 +437,10 @@ class EncoderBackend:
             i_emb, i_sec = self.encode_images(
                 img_paths, batch_size=img_bs, fallback_texts=captions
             )
+            if i_emb.shape[0] != len(img_indices):
+                raise RuntimeError(
+                    f"encode_images returned {i_emb.shape[0]} rows for {len(img_indices)} images"
+                )
             total_gpu += i_sec
             for pos, row_emb in zip(img_indices, i_emb):
                 out[pos] = row_emb

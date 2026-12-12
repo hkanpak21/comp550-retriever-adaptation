@@ -32,6 +32,16 @@ def parse_args():
         default="heldout_single.jsonl",
         help="Held-out JSONL filename inside --data-dir (or absolute path)",
     )
+    parser.add_argument(
+        "--checkpoint",
+        default=None,
+        help="Optional checkpoint id override (e.g. ckpt-001, base); defaults to outcome.json['submitted']",
+    )
+    parser.add_argument(
+        "--output-name",
+        default="heldout_score.json",
+        help="Output filename inside --run-dir (default: heldout_score.json)",
+    )
     return parser.parse_args()
 
 
@@ -62,11 +72,14 @@ def main() -> None:
     run_dir = Path(args.run_dir).resolve()
     data_dir = Path(args.data_dir).resolve()
 
-    outcome_path = run_dir / "outcome.json"
-    if not outcome_path.exists():
-        raise FileNotFoundError(f"outcome.json not found in {run_dir}")
-    outcome = json.loads(outcome_path.read_text(encoding="utf-8"))
-    submitted = outcome["submitted"]
+    if args.checkpoint is not None:
+        submitted = args.checkpoint
+    else:
+        outcome_path = run_dir / "outcome.json"
+        if not outcome_path.exists():
+            raise FileNotFoundError(f"outcome.json not found in {run_dir}")
+        outcome = json.loads(outcome_path.read_text(encoding="utf-8"))
+        submitted = outcome["submitted"]
 
     ckpt_path = _resolve_checkpoint(run_dir, submitted)
     corpus_units = _load_jsonl(data_dir / "corpus.jsonl")
@@ -94,7 +107,7 @@ def main() -> None:
         "by_point": metrics["by_point"],
     }
 
-    out_file = run_dir / "heldout_score.json"
+    out_file = run_dir / args.output_name
     out_file.write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
     ov = metrics["overall"]
